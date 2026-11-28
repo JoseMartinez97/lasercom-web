@@ -12,6 +12,8 @@ interface Props {
   class?: string
   sizes?: string
   loading?: "eager" | "lazy"
+  // Lazy photos default to low: a big one in the first screen (the newest job
+  // on /trabajos/) otherwise takes the bandwidth the text and fonts need
   fetchpriority?: "high" | "low" | "auto"
   // A cutout over steel would show its white square: contain it on paper
   surface?: "paper" | "steel"
@@ -43,7 +45,7 @@ const padClass =
   sizes={sizes}
   quality={72}
   loading={loading}
-  fetchpriority={fetchpriority}
+  fetchpriority={fetchpriority ?? (loading === "lazy" ? "low" : undefined)}
   decoding="async"
   class={cn(
     isCutout
