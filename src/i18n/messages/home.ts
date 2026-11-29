@@ -1,15 +1,12 @@
-// Home page movements added with the continuous redesign: the engraving
-// plaque hero (plaque-hero.astro) and the real work index (work-showcase.astro)
+// Home page copy: the hero (home-hero.astro) and the real work index (work-showcase.astro)
 export const home = {
   en: {
     "home.plaque.laser": "Laser",
     "home.plaque.laserValue": "Fibre · CO2",
     "home.plaque.cut": "Metal cut",
     "home.plaque.since": "Since",
-    "bench.status.ready": "Ready",
-    "bench.status.burn": "Engraving",
-    "bench.status.done": "Done",
-    "home.engrave.title": "One piece, one beam.",
+    "home.hero.video.pause": "Pause background video",
+    "home.hero.video.play": "Play background video",
     "bench.m.acero.name": "Stainless steel",
     "bench.m.laton.name": "Brass",
     "bench.m.madera.name": "Wood",
@@ -28,10 +25,8 @@ export const home = {
     "home.plaque.laserValue": "Fibra · CO2",
     "home.plaque.cut": "Corte de metal",
     "home.plaque.since": "Desde",
-    "bench.status.ready": "Listo",
-    "bench.status.burn": "Grabando",
-    "bench.status.done": "Terminado",
-    "home.engrave.title": "Una pieza, un haz.",
+    "home.hero.video.pause": "Pausar vídeo de fondo",
+    "home.hero.video.play": "Reproducir vídeo de fondo",
     "bench.m.acero.name": "Acero inoxidable",
     "bench.m.laton.name": "Latón",
     "bench.m.madera.name": "Madera",

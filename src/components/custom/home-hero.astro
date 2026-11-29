@@ -1,0 +1,611 @@
+---
+import { getImage } from "astro:assets"
+import type { Lang } from "@/i18n/ui"
+import { localizePath, useTranslations } from "@/i18n/utils"
+import { buttonVariants } from "@/components/ui/button"
+import LaserReticle from "@/components/custom/laser-reticle.astro"
+import OpenStatus from "@/components/custom/open-status.astro"
+import { business } from "@/lib/business"
+import { cn } from "@/lib/utils"
+import { ArrowRight, Pause, Play } from "lucide-react"
+import heroPosterSource from "@/assets/film/laser-hero.jpg"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+const href = (es: string) => localizePath(lang, es)
+const base = import.meta.env.BASE_URL.replace(/\/$/, "")
+const videoBase = `${base}/video/hero/laser-hero`
+
+const poster = await getImage({
+  src: heroPosterSource,
+  width: 1600,
+  format: "webp",
+  quality: 80,
+})
+
+const headlineLines =
+  lang === "es"
+    ? [t("home.h1.1"), `${t("home.h1.2")} ${t("home.h1.3")}`]
+    : [t("home.h1.1"), t("home.h1.2"), t("home.h1.3")]
+
+const specs = [
+  { label: t("home.plaque.laser"), value: t("home.plaque.laserValue") },
+  { label: t("home.plaque.cut"), value: "4 mm" },
+  { label: t("home.plaque.since"), value: String(business.founded) },
+]
+---
+
+<section
+  id="materiales"
+  data-home-hero
+  aria-labelledby="hero-title"
+  class="relative flex min-h-[calc(100svh-4rem)] w-full scroll-mt-16 flex-col overflow-hidden bg-background lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100svh-4rem)] lg:min-h-[640px]"
+>
+  <div
+    data-hero-shell
+    class="relative flex flex-1 flex-col overflow-hidden will-change-transform"
+  >
+    <!-- Studio laser backdrop: instant WebP poster + live video + subtle pointer depth -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <div
+        data-hero-media
+        class="hero-media-settle absolute -inset-4 will-change-transform"
+      >
+        <img
+          src={poster.src}
+          width={poster.attributes.width}
+          height={poster.attributes.height}
+          alt=""
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          class="size-full object-cover object-[74%_45%] md:object-center"
+        />
+        <video
+          data-hero-video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={poster.src}
+          class="absolute inset-0 size-full object-cover object-[74%_45%] opacity-0 transition-opacity duration-700 md:object-center"
+        >
+          <source src={`${videoBase}.webm`} type="video/webm" />
+          <source src={`${videoBase}.mp4`} type="video/mp4" />
+        </video>
+      </div>
+
+      <!-- Subtle interactive amber specular aura that follows the pointer on desktop -->
+      <div
+        data-hero-aura
+        class="hero-pointer-aura absolute inset-0 opacity-0 transition-opacity duration-500"
+      ></div>
+
+      <!-- Editorial obsidian scrims: preserve full brilliance of the laser beam & sparks on the right while keeping crisp contrast on the left -->
+      <div class="absolute inset-0 bg-gradient-to-b from-background/78 via-background/42 to-background/92 lg:bg-gradient-to-r lg:from-background/88 lg:via-background/45 lg:to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent"></div>
+    </div>
+
+    <!-- Compositor-safe obsidian veil that dims the hero as the next stage glides over it -->
+    <div
+      data-hero-dim
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-20 bg-background opacity-0"
+    ></div>
+
+    <!-- Foreground editorial stage -->
+    <div
+      data-hero-content
+      class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pt-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] will-change-transform md:px-8 md:py-8 lg:px-12 lg:py-10"
+    >
+      <!-- Top quiet telemetry bar with laser calibration sweep -->
+      <div class="flex flex-col gap-3">
+        <div class="hero-fade flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <LaserReticle class="size-5 shrink-0" />
+            <span class="readout text-foreground/75">{t("home.readout")}</span>
+          </div>
+          <div class="hidden sm:block">
+            <OpenStatus lang={lang} class="text-xs text-foreground/80" />
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="relative h-px w-full overflow-hidden bg-white/12"
+        >
+          <span class="hero-rule-fill absolute inset-0 origin-left bg-white/15"></span>
+          <span class="hero-beam-sweep absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-transparent via-laser to-(--beam-spark) shadow-[0_0_16px_2px_var(--laser)]"></span>
+          <span class="hero-accent-settle absolute inset-y-0 left-0 w-16 origin-left bg-laser shadow-[0_0_12px_1px_var(--laser)]"></span>
+        </div>
+      </div>
+
+      <!-- Main headline, lead & CTAs -->
+      <div class="my-auto py-10 md:py-12 lg:max-w-2xl">
+        <h1
+          id="hero-title"
+          class="display max-w-[16ch] text-[clamp(2.35rem,5.8vw,5.15rem)] leading-[0.98] font-extrabold text-foreground drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+        >
+          {headlineLines.map((line, i) => (
+            <span class="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+              <span class="hero-line block" style={`--line: ${i}`}>
+                {line}
+              </span>
+            </span>
+          ))}
+        </h1>
+
+        <p
+          class="hero-rise mt-5 max-w-xl text-base leading-relaxed text-foreground/82 md:mt-6 md:text-lg"
+          style="--delay: 240ms"
+        >
+          {t("home.lead")}
+        </p>
+
+        <div
+          class="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10"
+          style="--delay: 340ms"
+        >
+          <a
+            href={`${href("/contacto/")}#presupuesto`}
+            data-magnetic
+            class={cn(
+              buttonVariants({ size: "cta" }),
+              "hero-cta-sheen relative overflow-hidden shadow-[0_0_32px_rgba(243,242,238,0.16)]"
+            )}
+          >
+            <span class="relative z-10 inline-flex items-center gap-2">
+              {t("nav.quote")}
+              <ArrowRight className="size-4" aria-hidden />
+            </span>
+          </a>
+          <a
+            href="#trabajos"
+            class={cn(
+              buttonVariants({ variant: "outline", size: "cta" }),
+              "border-white/20 bg-background/60 text-foreground backdrop-blur-md hover:border-white/35 hover:bg-card/90"
+            )}
+          >
+            {t("home.work.all")}
+            <ArrowRight className="size-4 text-laser-ink" aria-hidden />
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom architectural spec strip -->
+      <div
+        class="hero-rise relative flex flex-wrap items-end justify-between gap-6 pt-5"
+        style="--delay: 440ms"
+      >
+        <span
+          aria-hidden="true"
+          class="hero-bottom-rule absolute inset-x-0 top-0 h-px origin-left bg-white/12"
+        ></span>
+
+        <dl class="grid grid-cols-3 gap-x-4 gap-y-2 sm:flex sm:items-center sm:gap-10">
+          {specs.map((spec) => (
+            <div class="flex flex-col gap-1">
+              <dt class="readout text-muted-foreground">{spec.label}</dt>
+              <dd class="font-mono text-sm font-semibold tracking-wide text-foreground sm:text-base">
+                {spec.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="flex items-center gap-4">
+          <!-- Quiet vertical scroll cue (desktop only) -->
+          <span
+            aria-hidden="true"
+            class="hero-scroll-cue hidden h-7 w-px overflow-hidden bg-white/15 lg:block"
+          >
+            <span class="hero-scroll-pulse block h-3 w-full bg-laser"></span>
+          </span>
+
+          <button
+            type="button"
+            data-hero-video-toggle
+            data-label-pause={t("home.hero.video.pause")}
+            data-label-play={t("home.hero.video.play")}
+            aria-label={t("home.hero.video.pause")}
+            aria-pressed="false"
+            class="hidden size-11 items-center justify-center rounded-full border border-white/15 bg-background/55 text-foreground/80 backdrop-blur-md transition-colors hover:border-white/30 hover:text-foreground"
+          >
+            <Pause data-icon-pause className="size-4" aria-hidden />
+            <Play data-icon-play className="hidden size-4" aria-hidden />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-pointer-aura {
+    background: radial-gradient(
+      520px circle at var(--hx, 70%) var(--hy, 45%),
+      oklch(0.68 0.2 38 / 0.11) 0%,
+      transparent 65%
+    );
+  }
+
+  /* Specular metallic sheen on primary CTA hover */
+  .hero-cta-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      oklch(0.68 0.2 38 / 0.28) 50%,
+      transparent 65%
+    );
+    transform: translateX(-115%);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .hero-cta-sheen:hover::after,
+  .hero-cta-sheen:focus-visible::after {
+    transform: translateX(115%);
+  }
+
+  /* Entrance choreography: pure CSS from first paint (never blocks LCP,
+     never traps elements at opacity 0 if JS is slow or disabled) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-media-settle {
+      animation: hero-media-settle 1.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .hero-line {
+      animation:
+        hero-line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        hero-line-cool 1.25s ease-out backwards;
+      animation-delay: calc(80ms + var(--line, 0) * 110ms);
+    }
+
+    .hero-rise {
+      animation: hero-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: var(--delay, 200ms);
+    }
+
+    .hero-fade {
+      animation: hero-fade 0.6s ease-out backwards;
+    }
+
+    .hero-rule-fill {
+      animation: hero-rule-draw 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .hero-beam-sweep {
+      animation: hero-beam-sweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-accent-settle {
+      animation: hero-rule-draw 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.35s
+        backwards;
+    }
+
+    .hero-bottom-rule {
+      animation: hero-rule-draw 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s
+        backwards;
+    }
+
+    .hero-scroll-pulse {
+      animation: hero-scroll-pulse 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-beam-sweep,
+    .hero-scroll-cue {
+      display: none;
+    }
+  }
+
+  @keyframes hero-media-settle {
+    from {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes hero-line-in {
+    from {
+      transform: translate3d(0, 108%, 0);
+    }
+  }
+
+  @keyframes hero-line-cool {
+    from {
+      text-shadow:
+        0 0 28px oklch(0.68 0.2 38 / 0.48),
+        0 0 6px oklch(0.92 0.08 65 / 0.35);
+    }
+    to {
+      text-shadow: 0 0 0 transparent;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      transform: translate3d(0, 18px, 0);
+      opacity: 0.001;
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0.001;
+    }
+  }
+
+  @keyframes hero-rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes hero-beam-sweep {
+    0% {
+      transform: translate3d(-100%, 0, 0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    82% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(115vw, 0, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-scroll-pulse {
+    0% {
+      transform: translateY(-110%);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(240%);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import {
+    afterFirstPaint,
+    loadScrollKit,
+    type ScrollKit,
+  } from "@/lib/after-load"
+
+  let cleanupHeroVideo: (() => void) | undefined
+  let cleanupHeroMotion: (() => void) | undefined
+  let visit = 0
+
+  const setupHeroVideo = () => {
+    const hero = document.querySelector<HTMLElement>("[data-home-hero]")
+    const video = hero?.querySelector<HTMLVideoElement>("[data-hero-video]")
+    const toggle = hero?.querySelector<HTMLButtonElement>(
+      "[data-hero-video-toggle]"
+    )
+    if (!hero || !video) return () => {}
+
+    const pauseIcon = toggle?.querySelector<HTMLElement>("[data-icon-pause]")
+    const playIcon = toggle?.querySelector<HTMLElement>("[data-icon-play]")
+    const pauseLabel = toggle?.dataset.labelPause ?? ""
+    const playLabel = toggle?.dataset.labelPlay ?? ""
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+
+    let userPaused = reducedMotion
+    let inView = true
+
+    const syncToggle = (playing: boolean) => {
+      if (!toggle) return
+      toggle.classList.remove("hidden")
+      toggle.classList.add("inline-flex")
+      toggle.setAttribute("aria-pressed", String(!playing))
+      toggle.setAttribute("aria-label", playing ? pauseLabel : playLabel)
+      pauseIcon?.classList.toggle("hidden", !playing)
+      playIcon?.classList.toggle("hidden", playing)
+    }
+
+    const revealVideo = () => {
+      video.style.opacity = "1"
+      syncToggle(true)
+    }
+
+    const onPlaying = () => revealVideo()
+    const onPause = () => {
+      if (toggle && !toggle.classList.contains("hidden")) {
+        syncToggle(false)
+      }
+    }
+
+    video.addEventListener("playing", onPlaying)
+    video.addEventListener("pause", onPause)
+
+    const tryPlay = () => {
+      if (userPaused || !inView) return
+      const promise = video.play()
+      if (promise) {
+        promise.catch(() => {
+          syncToggle(false)
+        })
+      }
+    }
+
+    if (reducedMotion) {
+      syncToggle(false)
+    } else {
+      // Wait for first paint so the 2 MB video never competes with the 36 kB
+      // WebP poster (LCP) on mobile connections
+      void afterFirstPaint().then(() => {
+        if (!userPaused && inView) tryPlay()
+      })
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          inView = entry.isIntersecting
+          if (inView && !userPaused) {
+            tryPlay()
+          } else if (!inView && !video.paused) {
+            video.pause()
+          }
+        }
+      },
+      { threshold: 0.1 }
+    )
+    io.observe(hero)
+
+    const onToggle = () => {
+      if (video.paused) {
+        userPaused = false
+        tryPlay()
+      } else {
+        userPaused = true
+        video.pause()
+        syncToggle(false)
+      }
+    }
+    toggle?.addEventListener("click", onToggle)
+
+    return () => {
+      io.disconnect()
+      video.removeEventListener("playing", onPlaying)
+      video.removeEventListener("pause", onPause)
+      toggle?.removeEventListener("click", onToggle)
+      video.pause()
+    }
+  }
+
+  // Desktop-only cinema curtain scroll & tactile micro-parallax on pointer move
+  const setupHeroMotion = ({ gsap }: ScrollKit) => {
+    const hero = document.querySelector<HTMLElement>("[data-home-hero]")
+    const shell = hero?.querySelector<HTMLElement>("[data-hero-shell]")
+    const media = hero?.querySelector<HTMLElement>("[data-hero-media]")
+    const content = hero?.querySelector<HTMLElement>("[data-hero-content]")
+    const aura = hero?.querySelector<HTMLElement>("[data-hero-aura]")
+    const dim = hero?.querySelector<HTMLElement>("[data-hero-dim]")
+    const nextStage = document.querySelector<HTMLElement>("[data-home-stage]")
+    if (!hero || !shell || !media || !content || !nextStage) return () => {}
+
+    const mm = gsap.matchMedia()
+    mm.add(
+      "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      () => {
+        // Tactile pointer micro-parallax on the camera plane
+        const xTo = gsap.quickTo(media, "x", {
+          duration: 0.9,
+          ease: "power3.out",
+        })
+        const yTo = gsap.quickTo(media, "y", {
+          duration: 0.9,
+          ease: "power3.out",
+        })
+
+        const onPointerMove = (e: PointerEvent) => {
+          const rect = hero.getBoundingClientRect()
+          if (!rect.width || !rect.height) return
+          const nx = (e.clientX - rect.left) / rect.width - 0.5
+          const ny = (e.clientY - rect.top) / rect.height - 0.5
+          xTo(-nx * 18)
+          yTo(-ny * 12)
+          if (aura) {
+            aura.style.opacity = "1"
+            aura.style.setProperty("--hx", `${((nx + 0.5) * 100).toFixed(1)}%`)
+            aura.style.setProperty("--hy", `${((ny + 0.5) * 100).toFixed(1)}%`)
+          }
+        }
+        const onPointerLeave = () => {
+          xTo(0)
+          yTo(0)
+          if (aura) aura.style.opacity = "0"
+        }
+
+        hero.addEventListener("pointermove", onPointerMove, { passive: true })
+        hero.addEventListener("pointerleave", onPointerLeave, { passive: true })
+
+        // Sticky curtain recede as [data-home-stage] glides over the hero
+        gsap.to(shell, {
+          scale: 0.95,
+          ease: "none",
+          scrollTrigger: {
+            trigger: nextStage,
+            start: "top bottom",
+            end: "top 64px",
+            scrub: true,
+          },
+        })
+
+        if (dim) {
+          gsap.to(dim, {
+            opacity: 0.72,
+            ease: "none",
+            scrollTrigger: {
+              trigger: nextStage,
+              start: "top bottom",
+              end: "top 64px",
+              scrub: true,
+            },
+          })
+        }
+
+        gsap.to(content, {
+          y: -36,
+          ease: "none",
+          scrollTrigger: {
+            trigger: nextStage,
+            start: "top bottom",
+            end: "top 64px",
+            scrub: true,
+          },
+        })
+
+        return () => {
+          hero.removeEventListener("pointermove", onPointerMove)
+          hero.removeEventListener("pointerleave", onPointerLeave)
+        }
+      }
+    )
+
+    return () => mm.revert()
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    cleanupHeroVideo?.()
+    cleanupHeroMotion?.()
+    cleanupHeroVideo = setupHeroVideo()
+
+    const current = ++visit
+    void loadScrollKit().then((kit) => {
+      if (current === visit) cleanupHeroMotion = setupHeroMotion(kit)
+    })
+  })
+  document.addEventListener("astro:before-swap", () => {
+    visit++
+    cleanupHeroVideo?.()
+    cleanupHeroMotion?.()
+    cleanupHeroVideo = undefined
+    cleanupHeroMotion = undefined
+  })
+</script>

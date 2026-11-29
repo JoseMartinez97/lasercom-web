@@ -17,11 +17,11 @@
 - Readouts (`.readout`): JetBrains Mono, `0.7rem`, uppercase, wide `0.14em` tracking.
 - Sentence case everywhere.
 
-## 3D & Signature Moments
+## Hero & Signature Moments
 
-- **Plaque hero** (`plaque-hero.astro` + `src/lib/monolith-3d.ts`): a brushed steel plaque in Three.js that rises edge-on and turns to face the visitor as the page opens, then is engraved as the visitor scrolls, in three beats: the headline over the plaque, 56 raster passes engraved live with sparks and a moving gantry, then a slow tilt that rakes the light across the finished engraving, with the calls to action. Pinned on desktop, a sticky 180svh runway on phones, where the story chases the scroll at a capped pace so a hard swipe never skips a beat. The headline paints with the HTML; GSAP and Three.js load after the first paint so they never hold back the LCP. Without a hardware GPU the 3D piece is skipped.
+- **Workshop hero** (`home-hero.astro`): full-bleed macro laser-engraving footage (`laser-hero`) over an instant high-priority WebP poster, framed with directional obsidian scrims so the brushed steel, laser head, and warm amber sparks shine on the right while the monumental Archivo headline, lead, CTAs, and three workshop specs sit cleanly on the left. Zero WebGL or scroll hijacking; pauses off-screen via `IntersectionObserver` and stays static under `prefers-reduced-motion` or blocked autoplay.
 - **Home in five calm movements** (`home-content.astro`):
-  1. Plaque hero
+  1. Workshop hero
   2. Real work filmstrip (`work-showcase.astro`): pinned horizontal reel on desktop, swipe rail on phones
   3. Two audiences (`01 / Empresas e industria`, `02 / Particulares`)
   4. 4-step process + verified Google reviews + Riba-roja workshop strip

@@ -5,7 +5,7 @@ import CloseSection from "@/components/custom/close-section.astro"
 import FaqSection from "@/components/custom/faq-section.astro"
 import GuideCards from "@/components/custom/guide-cards.astro"
 import OpenStatus from "@/components/custom/open-status.astro"
-import PlaqueHero from "@/components/custom/plaque-hero.astro"
+import HomeHero from "@/components/custom/home-hero.astro"
 import WorkShowcase from "@/components/custom/work-showcase.astro"
 import { business, mapsDirectionsUrl, telHref } from "@/lib/business"
 import { guideIds } from "@/lib/guides"
@@ -69,17 +69,24 @@ const faqs = homeFaqIndices.map((n) => ({
 ---
 
 <!-- =========================================================================
-     ACT 1: FULL-VIEWPORT 3D ENGRAVED LASERCOM PLAQUE HERO
-     Brushed stainless steel plaque rastered live across 56 fibre-laser passes
-     as the visitor scrolls (GSAP ScrollTrigger pin on desktop, sticky on mobile).
+     ACT 1: EDITORIAL REAL-VIDEO WORKSHOP HERO
+     Instant WebP poster + live fibre-laser engraving footage over obsidian.
      ========================================================================= -->
-<PlaqueHero lang={lang} />
+<HomeHero lang={lang} />
 
 <!-- =========================================================================
      SOLID OBSIDIAN STAGE
+     Glides smoothly over the sticky hero like a studio steel shutter.
      Real Work -> Hairline Services -> Laser Beam Steps -> Proof & Closing
      ========================================================================= -->
-<div class="relative z-10 border-t border-border bg-background">
+<div
+  data-home-stage
+  class="relative z-10 border-t border-white/12 bg-background shadow-[0_-40px_100px_rgba(0,0,0,0.9)]"
+>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-laser/70 to-transparent"
+  ></span>
   <!-- ACT 2: PINNED HORIZONTAL CINEMA FILMSTRIP OF REAL WORK -->
   <WorkShowcase lang={lang} />
 
