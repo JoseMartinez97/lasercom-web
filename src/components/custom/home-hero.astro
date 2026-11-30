@@ -215,7 +215,9 @@ const specs = [
             data-label-play={t("home.hero.video.play")}
             aria-label={t("home.hero.video.pause")}
             aria-pressed="false"
-            class="hidden size-11 items-center justify-center rounded-full border border-white/15 bg-background/55 text-foreground/80 backdrop-blur-md transition-colors hover:border-white/30 hover:text-foreground"
+            aria-hidden="true"
+            tabindex="-1"
+            class="pointer-events-none invisible inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-background/55 text-foreground/80 opacity-0 backdrop-blur-md transition-[opacity,color,border-color] hover:border-white/30 hover:text-foreground"
           >
             <Pause data-icon-pause className="size-4" aria-hidden />
             <Play data-icon-play className="hidden size-4" aria-hidden />
@@ -413,14 +415,19 @@ const specs = [
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
+    const saveData =
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData === true
+    const skipAutoplay = reducedMotion || saveData
 
-    let userPaused = reducedMotion
+    let userPaused = skipAutoplay
     let inView = true
 
     const syncToggle = (playing: boolean) => {
       if (!toggle) return
-      toggle.classList.remove("hidden")
-      toggle.classList.add("inline-flex")
+      toggle.classList.remove("invisible", "pointer-events-none", "opacity-0")
+      toggle.removeAttribute("aria-hidden")
+      toggle.removeAttribute("tabindex")
       toggle.setAttribute("aria-pressed", String(!playing))
       toggle.setAttribute("aria-label", playing ? pauseLabel : playLabel)
       pauseIcon?.classList.toggle("hidden", !playing)
@@ -434,7 +441,7 @@ const specs = [
 
     const onPlaying = () => revealVideo()
     const onPause = () => {
-      if (toggle && !toggle.classList.contains("hidden")) {
+      if (toggle && !toggle.classList.contains("invisible")) {
         syncToggle(false)
       }
     }
@@ -452,7 +459,7 @@ const specs = [
       }
     }
 
-    if (reducedMotion) {
+    if (skipAutoplay) {
       syncToggle(false)
     } else {
       // Wait for first paint so the 2 MB video never competes with the 36 kB
@@ -498,6 +505,9 @@ const specs = [
     }
   }
 
+  const desktopMotionQuery =
+    "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+
   // Desktop-only cinema curtain scroll & tactile micro-parallax on pointer move
   const setupHeroMotion = ({ gsap }: ScrollKit) => {
     const hero = document.querySelector<HTMLElement>("[data-home-hero]")
@@ -510,83 +520,80 @@ const specs = [
     if (!hero || !shell || !media || !content || !nextStage) return () => {}
 
     const mm = gsap.matchMedia()
-    mm.add(
-      "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-      () => {
-        // Tactile pointer micro-parallax on the camera plane
-        const xTo = gsap.quickTo(media, "x", {
-          duration: 0.9,
-          ease: "power3.out",
-        })
-        const yTo = gsap.quickTo(media, "y", {
-          duration: 0.9,
-          ease: "power3.out",
-        })
+    mm.add(desktopMotionQuery, () => {
+      // Tactile pointer micro-parallax on the camera plane
+      const xTo = gsap.quickTo(media, "x", {
+        duration: 0.9,
+        ease: "power3.out",
+      })
+      const yTo = gsap.quickTo(media, "y", {
+        duration: 0.9,
+        ease: "power3.out",
+      })
 
-        const onPointerMove = (e: PointerEvent) => {
-          const rect = hero.getBoundingClientRect()
-          if (!rect.width || !rect.height) return
-          const nx = (e.clientX - rect.left) / rect.width - 0.5
-          const ny = (e.clientY - rect.top) / rect.height - 0.5
-          xTo(-nx * 18)
-          yTo(-ny * 12)
-          if (aura) {
-            aura.style.opacity = "1"
-            aura.style.setProperty("--hx", `${((nx + 0.5) * 100).toFixed(1)}%`)
-            aura.style.setProperty("--hy", `${((ny + 0.5) * 100).toFixed(1)}%`)
-          }
-        }
-        const onPointerLeave = () => {
-          xTo(0)
-          yTo(0)
-          if (aura) aura.style.opacity = "0"
-        }
-
-        hero.addEventListener("pointermove", onPointerMove, { passive: true })
-        hero.addEventListener("pointerleave", onPointerLeave, { passive: true })
-
-        // Sticky curtain recede as [data-home-stage] glides over the hero
-        gsap.to(shell, {
-          scale: 0.95,
-          ease: "none",
-          scrollTrigger: {
-            trigger: nextStage,
-            start: "top bottom",
-            end: "top 64px",
-            scrub: true,
-          },
-        })
-
-        if (dim) {
-          gsap.to(dim, {
-            opacity: 0.72,
-            ease: "none",
-            scrollTrigger: {
-              trigger: nextStage,
-              start: "top bottom",
-              end: "top 64px",
-              scrub: true,
-            },
-          })
-        }
-
-        gsap.to(content, {
-          y: -36,
-          ease: "none",
-          scrollTrigger: {
-            trigger: nextStage,
-            start: "top bottom",
-            end: "top 64px",
-            scrub: true,
-          },
-        })
-
-        return () => {
-          hero.removeEventListener("pointermove", onPointerMove)
-          hero.removeEventListener("pointerleave", onPointerLeave)
+      const onPointerMove = (e: PointerEvent) => {
+        const rect = hero.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
+        const nx = (e.clientX - rect.left) / rect.width - 0.5
+        const ny = (e.clientY - rect.top) / rect.height - 0.5
+        xTo(-nx * 18)
+        yTo(-ny * 12)
+        if (aura) {
+          aura.style.opacity = "1"
+          aura.style.setProperty("--hx", `${((nx + 0.5) * 100).toFixed(1)}%`)
+          aura.style.setProperty("--hy", `${((ny + 0.5) * 100).toFixed(1)}%`)
         }
       }
-    )
+      const onPointerLeave = () => {
+        xTo(0)
+        yTo(0)
+        if (aura) aura.style.opacity = "0"
+      }
+
+      hero.addEventListener("pointermove", onPointerMove, { passive: true })
+      hero.addEventListener("pointerleave", onPointerLeave, { passive: true })
+
+      // Sticky curtain recede as [data-home-stage] glides over the hero
+      gsap.to(shell, {
+        scale: 0.95,
+        ease: "none",
+        scrollTrigger: {
+          trigger: nextStage,
+          start: "top bottom",
+          end: "top 64px",
+          scrub: true,
+        },
+      })
+
+      if (dim) {
+        gsap.to(dim, {
+          opacity: 0.72,
+          ease: "none",
+          scrollTrigger: {
+            trigger: nextStage,
+            start: "top bottom",
+            end: "top 64px",
+            scrub: true,
+          },
+        })
+      }
+
+      gsap.to(content, {
+        y: -36,
+        ease: "none",
+        scrollTrigger: {
+          trigger: nextStage,
+          start: "top bottom",
+          end: "top 64px",
+          scrub: true,
+        },
+      })
+
+      return () => {
+        hero.removeEventListener("pointermove", onPointerMove)
+        hero.removeEventListener("pointerleave", onPointerLeave)
+      }
+    })
 
     return () => mm.revert()
   }
@@ -597,9 +604,11 @@ const specs = [
     cleanupHeroVideo = setupHeroVideo()
 
     const current = ++visit
-    void loadScrollKit().then((kit) => {
-      if (current === visit) cleanupHeroMotion = setupHeroMotion(kit)
-    })
+    if (window.matchMedia(desktopMotionQuery).matches) {
+      void loadScrollKit().then((kit) => {
+        if (current === visit) cleanupHeroMotion = setupHeroMotion(kit)
+      })
+    }
   })
   document.addEventListener("astro:before-swap", () => {
     visit++
