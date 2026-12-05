@@ -47,10 +47,11 @@ const padClass =
   loading={loading}
   fetchpriority={fetchpriority ?? (loading === "lazy" ? "low" : undefined)}
   decoding="async"
+  data-cutout={isCutout ? "true" : undefined}
   class={cn(
     isCutout
       ? cn(
-          "bg-paper object-contain transition-transform duration-500",
+          "object-contain mix-blend-multiply transition-transform duration-500",
           padClass
         )
       : "object-cover",

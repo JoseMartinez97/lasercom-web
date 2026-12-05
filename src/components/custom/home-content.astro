@@ -6,6 +6,7 @@ import FaqSection from "@/components/custom/faq-section.astro"
 import GuideCards from "@/components/custom/guide-cards.astro"
 import OpenStatus from "@/components/custom/open-status.astro"
 import HomeHero from "@/components/custom/home-hero.astro"
+import HomeSectionNav from "@/components/custom/home-section-nav.astro"
 import WorkShowcase from "@/components/custom/work-showcase.astro"
 import { business, mapsDirectionsUrl, telHref } from "@/lib/business"
 import { guideIds } from "@/lib/guides"
@@ -69,19 +70,25 @@ const faqs = homeFaqIndices.map((n) => ({
 ---
 
 <!-- =========================================================================
+     STICKY HOME SECTION INDEX & SCROLL PROGRESS RAIL
+     Always shows the current section (01..08) and exact scroll position.
+     ========================================================================= -->
+<HomeSectionNav lang={lang} />
+
+<!-- =========================================================================
      ACT 1: EDITORIAL REAL-VIDEO WORKSHOP HERO
-     Instant WebP poster + live fibre-laser engraving footage over obsidian.
+     Instant WebP poster + live fibre-laser engraving footage over satin silver.
      ========================================================================= -->
 <HomeHero lang={lang} />
 
 <!-- =========================================================================
-     SOLID OBSIDIAN STAGE
-     Glides smoothly over the sticky hero like a studio steel shutter.
+     SOLID SILVER STAGE
+     Glides smoothly over the sticky hero like a machined aluminum shutter.
      Real Work -> Hairline Services -> Laser Beam Steps -> Proof & Closing
      ========================================================================= -->
 <div
   data-home-stage
-  class="relative z-10 border-t border-white/12 bg-background shadow-[0_-40px_100px_rgba(0,0,0,0.9)]"
+  class="relative z-10 border-t border-border bg-background shadow-[0_-20px_50px_rgba(15,23,35,0.08)]"
 >
   <span
     aria-hidden="true"
@@ -113,7 +120,7 @@ const faqs = homeFaqIndices.map((n) => ({
     </div>
     <div
       data-marquee-track="1"
-      class="display mt-3 flex w-max items-center gap-8 whitespace-nowrap text-[clamp(2.5rem,7vw,6.25rem)] leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(243,242,238,0.28)]"
+      class="display mt-3 flex w-max items-center gap-8 whitespace-nowrap text-[clamp(2.5rem,7vw,6.25rem)] leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_oklch(0.185_0.008_65_/_0.24)]"
     >
       <span>{t("bench.m.acero.name")}</span>
       <span>·</span>
@@ -132,9 +139,10 @@ const faqs = homeFaqIndices.map((n) => ({
   <!-- ACT 3: TWO AUDIENCES — ARCHITECTURAL HAIRLINE ROWS -->
   <section
     id="servicios"
+    data-home-section="servicios"
     data-rows
     data-cinema-section
-    class="obsidian-ember scroll-mt-16 border-t border-border px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-32"
+    class="obsidian-ember scroll-mt-28 border-t border-border px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-32"
   >
     <div class="mx-auto max-w-7xl">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -218,11 +226,13 @@ const faqs = homeFaqIndices.map((n) => ({
 
   <!-- ACT 6: LASER BEAM PROCESS ([data-beam-track] lights up each step) -->
   <section
+    id="proceso"
+    data-home-section="proceso"
     data-cinema-section
-    class="steel-rings border-t border-border bg-background px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-32"
+    class="steel-rings scroll-mt-28 border-t border-border bg-background px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-32"
   >
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
-      <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+      <div class="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
         <h2
           data-title-chars
           class="display text-[clamp(1.95rem,5.5vw,4.5rem)] text-foreground"
@@ -273,11 +283,13 @@ const faqs = homeFaqIndices.map((n) => ({
     </div>
   </section>
 
-  <!-- ACT 7: VERIFIED PROOF, GUIDES & FAQ ON TEXTURED OBSIDIAN GRID -->
+  <!-- ACT 7: VERIFIED PROOF, GUIDES & FAQ ON TEXTURED SILVER STAGE -->
   <div class="obsidian-grid border-t border-border">
     <section
+      id="opiniones"
+      data-home-section="opiniones"
       data-cinema-section
-      class="reveal px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-28"
+      class="reveal scroll-mt-28 px-5 py-14 md:px-8 md:py-24 lg:px-12 lg:py-28"
     >
       <div class="mx-auto max-w-7xl">
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -375,7 +387,7 @@ const faqs = homeFaqIndices.map((n) => ({
               href={telHref}
               class={cn(
                 buttonVariants({ variant: "outline", size: "cta" }),
-                "border-white/20 bg-background/85 text-foreground hover:bg-background"
+                "border-border bg-background/85 text-foreground hover:bg-secondary"
               )}
             >
               <Phone className="size-4 text-laser-ink" aria-hidden />
@@ -386,7 +398,11 @@ const faqs = homeFaqIndices.map((n) => ({
       </div>
     </section>
 
-    <section class="reveal border-t border-border px-5 py-14 md:px-8 md:py-20 lg:px-12 lg:py-24">
+    <section
+      id="guias"
+      data-home-section="guias"
+      class="reveal scroll-mt-28 border-t border-border px-5 py-14 md:px-8 md:py-20 lg:px-12 lg:py-24"
+    >
       <div class="mx-auto max-w-7xl">
         <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
@@ -418,7 +434,12 @@ const faqs = homeFaqIndices.map((n) => ({
       </div>
     </section>
 
-    <FaqSection title={t("home.faq.title")} faqs={faqs} />
+    <FaqSection
+      id="preguntas"
+      homeSection="preguntas"
+      title={t("home.faq.title")}
+      faqs={faqs}
+    />
   </div>
 
   <CloseSection lang={lang} />

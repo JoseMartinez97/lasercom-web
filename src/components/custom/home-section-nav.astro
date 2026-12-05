@@ -1,0 +1,270 @@
+---
+import type { Lang } from "@/i18n/ui"
+import { useTranslations } from "@/i18n/utils"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const sections = [
+  { id: "materiales", label: t("home.nav.start") },
+  { id: "trabajos", label: t("home.nav.work") },
+  { id: "servicios", label: t("home.nav.services") },
+  { id: "proceso", label: t("home.nav.process") },
+  { id: "opiniones", label: t("home.nav.reviews") },
+  { id: "guias", label: t("home.nav.guides") },
+  { id: "preguntas", label: t("home.nav.faq") },
+  { id: "contacto", label: t("home.nav.contact") },
+] as const
+
+const total = String(sections.length).padStart(2, "0")
+---
+
+<nav
+  data-home-section-nav
+  aria-label={t("home.nav.label")}
+  class="sticky top-16 z-40 border-b border-border bg-background/92 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-11 max-w-7xl items-center justify-between gap-3 px-4 md:px-8 lg:px-12">
+    <div
+      data-no-scramble
+      class="flex shrink-0 items-center gap-2 border-r border-border pr-3"
+    >
+      <span
+        aria-hidden="true"
+        class="beam-dot inline-block size-1.5 shrink-0 rounded-full bg-laser"
+      ></span>
+      <span data-section-counter class="readout tabular-nums text-foreground">
+        01 / {total}
+      </span>
+    </div>
+
+    <ol
+      data-section-rail
+      class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-1.75rem),transparent)] [scrollbar-width:none] lg:pr-0 lg:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {sections.map((item, idx) => {
+        const num = String(idx + 1).padStart(2, "0")
+        const isFirst = idx === 0
+        return (
+          <li class="shrink-0">
+            <a
+              href={`#${item.id}`}
+              data-section-link={item.id}
+              data-section-index={String(idx + 1)}
+              aria-current={isFirst ? "location" : undefined}
+              class="section-pill inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:px-3"
+            >
+              <span class="font-mono text-[0.68rem] tracking-wider opacity-65">
+                {num}
+              </span>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+
+    <span
+      data-section-percent
+      data-no-scramble
+      aria-hidden="true"
+      class="readout hidden shrink-0 tabular-nums text-muted-foreground sm:inline"
+    >
+      0%
+    </span>
+  </div>
+
+  <!-- Continuous scroll-depth rail across the whole home page -->
+  <div aria-hidden="true" class="relative h-[2px] w-full bg-border/60">
+    <span
+      data-section-progress
+      class="absolute inset-0 origin-left scale-x-0 bg-laser transition-transform duration-75 ease-out"
+    ></span>
+  </div>
+</nav>
+
+<style>
+  .section-pill[aria-current="location"] {
+    background-color: var(--foreground);
+    color: var(--background);
+    font-weight: 600;
+  }
+  .section-pill[aria-current="location"] > span:first-child {
+    color: var(--laser);
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const setupHomeSectionNav = () => {
+    const nav = document.querySelector<HTMLElement>("[data-home-section-nav]")
+    if (!nav) return () => {}
+
+    const links = [
+      ...nav.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
+    ]
+    const rail = nav.querySelector<HTMLElement>("[data-section-rail]")
+    const counterEl = nav.querySelector<HTMLElement>("[data-section-counter]")
+    const percentEl = nav.querySelector<HTMLElement>("[data-section-percent]")
+    const progressEl = nav.querySelector<HTMLElement>("[data-section-progress]")
+    const stage = document.querySelector<HTMLElement>("[data-home-stage]")
+
+    const entries = links
+      .map((link) => {
+        const id = link.dataset.sectionLink ?? ""
+        const target = document.getElementById(id)
+        return target ? { id, link, target } : null
+      })
+      .filter(
+        (
+          item
+        ): item is {
+          id: string
+          link: HTMLAnchorElement
+          target: HTMLElement
+        } => item !== null
+      )
+
+    if (entries.length === 0) return () => {}
+
+    const totalStr = String(entries.length).padStart(2, "0")
+    let currentId = entries[0].id
+    let rafId = 0
+
+    const setActive = (id: string, scrollPill = true) => {
+      if (id === currentId) return
+      currentId = id
+      let activeIndex = 1
+      let activeLink: HTMLAnchorElement | null = null
+
+      entries.forEach((entry, idx) => {
+        const isMatch = entry.id === id
+        if (isMatch) {
+          entry.link.setAttribute("aria-current", "location")
+          activeIndex = idx + 1
+          activeLink = entry.link
+        } else {
+          entry.link.removeAttribute("aria-current")
+        }
+      })
+
+      if (counterEl) {
+        counterEl.textContent = `${String(activeIndex).padStart(2, "0")} / ${totalStr}`
+      }
+
+      if (scrollPill && activeLink && rail) {
+        const linkEl = activeLink as HTMLAnchorElement
+        const targetLeft =
+          linkEl.offsetLeft - rail.clientWidth / 2 + linkEl.clientWidth / 2
+        rail.scrollTo({
+          left: Math.max(0, targetLeft),
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        })
+      }
+    }
+
+    const sync = () => {
+      rafId = 0
+      const scrollTop = window.scrollY
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      )
+      const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll))
+
+      if (progressEl) {
+        progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`
+      }
+      if (percentEl) {
+        percentEl.textContent = `${Math.round(ratio * 100)}%`
+      }
+
+      // Activation line sits comfortably below the sticky header + section nav
+      const threshold = 108 + Math.min(220, window.innerHeight * 0.26)
+
+      if (scrollTop < 32) {
+        setActive(entries[0].id, false)
+        return
+      }
+      if (
+        scrollTop + window.innerHeight >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActive(entries[entries.length - 1].id)
+        return
+      }
+
+      // While the hero is still dominating before [data-home-stage] reaches the activation line
+      if (stage && stage.getBoundingClientRect().top > threshold) {
+        setActive(entries[0].id)
+        return
+      }
+
+      let active = entries[0].id
+      for (const entry of entries) {
+        if (entry.id === entries[0].id) continue
+        const top = entry.target.getBoundingClientRect().top
+        if (top <= threshold) {
+          active = entry.id
+        }
+      }
+      setActive(active)
+    }
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(sync)
+    }
+
+    const onLinkClick = (e: MouseEvent) => {
+      const link = e.currentTarget as HTMLAnchorElement
+      const id = link.dataset.sectionLink
+      if (!id) return
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+      const behavior: ScrollBehavior = reduced ? "auto" : "smooth"
+
+      if (id === entries[0].id) {
+        e.preventDefault()
+        window.scrollTo({ top: 0, behavior })
+        setActive(id, true)
+        return
+      }
+
+      const target = document.getElementById(id)
+      if (!target) return
+      e.preventDefault()
+      target.scrollIntoView({ behavior, block: "start" })
+      setActive(id, true)
+    }
+
+    links.forEach((link) => link.addEventListener("click", onLinkClick))
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll, { passive: true })
+    sync()
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      links.forEach((link) => link.removeEventListener("click", onLinkClick))
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }
+
+  let cleanupHomeNav: (() => void) | undefined
+  document.addEventListener("astro:page-load", () => {
+    cleanupHomeNav?.()
+    cleanupHomeNav = setupHomeSectionNav()
+  })
+  document.addEventListener("astro:before-swap", () => {
+    cleanupHomeNav?.()
+    cleanupHomeNav = undefined
+  })
+</script>

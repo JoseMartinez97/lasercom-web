@@ -19,6 +19,15 @@ export const home = {
     "pieces.flask.text":
       "Our own logo engraved on a brass hip flask: the same fine line we use for plates, jewellery and corporate gifts.",
     "pieces.see": "See the job",
+    "home.nav.label": "Home page sections",
+    "home.nav.start": "Overview",
+    "home.nav.work": "Work",
+    "home.nav.services": "Services",
+    "home.nav.process": "Process",
+    "home.nav.reviews": "Reviews",
+    "home.nav.guides": "Guides",
+    "home.nav.faq": "FAQ",
+    "home.nav.contact": "Contact",
   },
   es: {
     "home.plaque.laser": "Láser",
@@ -39,5 +48,14 @@ export const home = {
     "pieces.flask.text":
       "Nuestro propio logotipo grabado en una petaca de latón: el mismo trazo fino que usamos en placas, joyería y regalos de empresa.",
     "pieces.see": "Ver el trabajo",
+    "home.nav.label": "Secciones de la portada",
+    "home.nav.start": "Inicio",
+    "home.nav.work": "Trabajos",
+    "home.nav.services": "Servicios",
+    "home.nav.process": "Proceso",
+    "home.nav.reviews": "Opiniones",
+    "home.nav.guides": "Guías",
+    "home.nav.faq": "Preguntas",
+    "home.nav.contact": "Contacto",
   },
 } as const

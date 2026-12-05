@@ -32,6 +32,8 @@ const navLinks = [
   { label: t("nav.contact"), href: href("/contacto/"), mega: false },
 ]
 
+const isHome = path === "/" || path === "/en/"
+
 const isCurrent = (target: string) => {
   if (target.includes("#")) return false
   return path === target
@@ -202,11 +204,13 @@ const isCurrent = (target: string) => {
     </div>
   </div>
 
-  <!-- Subtle 1px scroll progress hairline -->
-  <div
-    aria-hidden="true"
-    class="absolute bottom-0 left-0 h-px w-full origin-left scale-x-(--scroll-progress,0) bg-laser/80"
-  ></div>
+  <!-- Subtle 1px scroll progress hairline (omitted on home, where home-section-nav carries the progress rail) -->
+  {!isHome && (
+    <div
+      aria-hidden="true"
+      class="absolute bottom-0 left-0 h-px w-full origin-left scale-x-(--scroll-progress,0) bg-laser/80"
+    ></div>
+  )}
 </header>
 
 <dialog
