@@ -41,8 +41,15 @@ const sections = (service.sections ?? []).map((s) => ({
 }))
 const message = `${t("svc.common.wa")} ${t(`svc.${id}.name`).toLowerCase()}.`
 
-// Prioritise guides tagged with this service, padded up to 3 for a clean grid
-const matchedGuides = guideIds.filter((g) => guides[g].services.includes(id))
+// Prioritise the most specific guides for this service, padded up to 3 for a clean grid
+const matchedGuides = guideIds
+  .filter((g) => guides[g].services.includes(id))
+  .sort((a, b) => {
+    const aPrimary = guides[a].services[0] === id ? 0 : 1
+    const bPrimary = guides[b].services[0] === id ? 0 : 1
+    if (aPrimary !== bPrimary) return aPrimary - bPrimary
+    return guides[a].services.length - guides[b].services.length
+  })
 const relatedGuideIds: GuideId[] = [
   ...matchedGuides,
   ...guideIds.filter((g) => !matchedGuides.includes(g)),

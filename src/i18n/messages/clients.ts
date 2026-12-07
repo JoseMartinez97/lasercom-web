@@ -578,7 +578,7 @@ export const clients = {
     "svc.decoracion.card":
       "Abanicos, peanas, maquetas y piezas decorativas para hogar, eventos y marcas.",
     "svc.decoracion.title":
-      "Corte láser para decoración y maquetas en Valencia | Lasercom",
+      "Corte láser de decoración y maquetas en Valencia | Lasercom",
     "svc.decoracion.description":
       "Corte y grabado láser para decoración en Valencia: abanicos calados, peanas, maquetas a escala y escudos de falla. Trabajos para Ron Barceló y Louis Vuitton.",
     "svc.decoracion.h1": "Corte láser para decoración y maquetas",

@@ -41,7 +41,7 @@ export const guides = {
       "A well prepared file goes straight to the machine. If you don't have one, a photo or a sketch is enough to start: we prepare it.",
     "guide.preparar-archivo.minutes": "5",
     "guide.marcado-industrial.title":
-      "Industrial laser marking: serials, QR & traceability | Lasercom",
+      "Industrial laser marking: serials, QR codes | Lasercom",
     "guide.marcado-industrial.description":
       "How industrial laser marking works on steel, aluminium and plates: sequential serial numbers, scannable QR codes, annealing and CAD-cut parts in Valencia.",
     "guide.marcado-industrial.h1":
@@ -115,7 +115,7 @@ export const guides = {
       "Un archivo bien preparado va directo a la máquina. Si no lo tienes, con una foto o un boceto basta para empezar: nosotros lo preparamos.",
     "guide.preparar-archivo.minutes": "5",
     "guide.marcado-industrial.title":
-      "Marcado láser industrial: series, QR y trazabilidad | Lasercom",
+      "Marcado láser industrial: series, QR y lotes | Lasercom",
     "guide.marcado-industrial.description":
       "Cómo funciona el marcado láser industrial en acero inoxidable, aluminio anodizado y placas: series correlativas, códigos QR, recocido y corte según plano CAD.",
     "guide.marcado-industrial.h1":
@@ -124,7 +124,7 @@ export const guides = {
       "Cómo funciona el marcado permanente en metal sin tintas ni etiquetas, qué cambia entre acero inoxidable y aluminio anodizado y qué enviarnos para presupuestar un lote.",
     "guide.marcado-industrial.minutes": "5",
     "guide.acero-inoxidable.title":
-      "Grabado láser en acero inoxidable: negro o con relieve | Lasercom",
+      "Grabado láser en acero inoxidable: acabados | Lasercom",
     "guide.acero-inoxidable.description":
       "Marca negra por recocido o grabado con relieve en acero inoxidable: cuál va mejor en placas, cubiertos, termos y herramientas, cómo cuidarlos y qué mandarnos.",
     "guide.acero-inoxidable.h1": "Grabado láser en acero inoxidable",

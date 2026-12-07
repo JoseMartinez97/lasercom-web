@@ -16,6 +16,30 @@ export const materials = {
       "Wood has been one of our core materials since 2007. We prepare your vector design and the laser follows every curve with millimetre precision, whether it's a fine script name, an architectural model or an openwork mandala with dozens of inner cuts. We cut and engrave solid wood, birch plywood and MDF in the thickness each piece requires.",
     "svc.madera.body":
       "Each board behaves differently under the beam: grain, moisture, density and resin content change both the cut edge and the contrast of the engraving. Light, even-grained woods such as birch plywood give sharp dark contrast, MDF gives a completely uniform surface ideal for painting afterwards, and solid wood shows its natural grain — as on the Ron Barceló 30th anniversary stand, with a 1.5 mm deep engraving. We adjust power and speed to your piece and advise you on which board suits it best.",
+    "svc.madera.maderas.title": "How each wood turns out",
+    "svc.madera.maderas.lead":
+      "We cut and engrave plywood, MDF and solid wood. Each reacts differently to the laser in tone, grain and edge finish.",
+    "svc.madera.maderas.1.t": "Birch plywood",
+    "svc.madera.maderas.1.d":
+      "Light, even grain and high dark contrast when engraved. Ideal for names, wedding favours, coasters, mandalas, fan sticks and scale models.",
+    "svc.madera.maderas.2.t": "MDF",
+    "svc.madera.maderas.2.d":
+      "Completely uniform surface with no grain or knots. Cuts cleanly and is the best choice when you plan to paint or lacquer the piece afterwards.",
+    "svc.madera.maderas.3.t": "Solid wood",
+    "svc.madera.maderas.3.d":
+      "Natural grain and depth for boxes, bottle stands, plaques and musical instruments. We adapt power and speed to the timber's density and resin.",
+    "svc.madera.pedido.title": "What to send for a quote",
+    "svc.madera.pedido.lead":
+      "Three details are enough to price your piece. If you are missing any of them, ask us and we will help.",
+    "svc.madera.pedido.1.t": "Design or idea",
+    "svc.madera.pedido.1.d":
+      "A vector file (DXF, SVG, AI or PDF) at 1:1 scale, or simply a sketch, photo or the text you want: we prepare the file.",
+    "svc.madera.pedido.2.t": "Wood and thickness",
+    "svc.madera.pedido.2.d":
+      "Tell us if you prefer plywood, MDF or solid wood, and the approximate size. If you are bringing your own object, send us a photo.",
+    "svc.madera.pedido.3.t": "Quantity and use",
+    "svc.madera.pedido.3.d":
+      "Whether it is a single piece or a run, and whether it will be cut, engraved or both, so we can recommend the right board.",
     "svc.madera.points": "Why laser on wood",
     "svc.madera.p1.t": "Fine contours",
     "svc.madera.p1.d":
@@ -46,6 +70,13 @@ export const materials = {
     "svc.madera.faq.5.q": "Can I bring my own wood or finished wooden objects?",
     "svc.madera.faq.5.a":
       "Yes. We work both with our own sheets and with customer-supplied boards or finished wooden items such as boxes, guitar headstocks, castanets or bottle stands.",
+    "svc.madera.faq.6.q": "Does the laser leave dark or burnt edges on wood?",
+    "svc.madera.faq.6.a":
+      "Laser cutting naturally leaves a smooth, warm toasted edge. We adjust power, speed and air assist to keep the face clean and avoid soot marks.",
+    "svc.madera.faq.7.q":
+      "Can wood be painted or varnished after laser cutting?",
+    "svc.madera.faq.7.a":
+      "Yes. MDF and birch plywood take paint, stain or varnish very well after cutting; if you plan to paint the piece, tell us so we can recommend the cleanest board.",
 
     "svc.metacrilato.name": "Acrylic",
     "svc.metacrilato.card":
@@ -248,7 +279,7 @@ export const materials = {
     "svc.metal.title":
       "Metal & stainless steel laser engraving, Valencia | Lasercom",
     "svc.metal.description":
-      "Laser engraving and marking on stainless steel, aluminium, brass, copper, gold and silver in Valencia. Sheet metal cut up to 4 mm. Plates, serial numbers and QR.",
+      "Laser engraving & marking on stainless steel, aluminium, brass, copper, gold and silver in Valencia. Sheet metal cut up to 4 mm. Plates, serials and QR.",
     "svc.metal.h1": "Laser engraving and marking on metal",
     "svc.metal.lead":
       "Plaques, tags, serial numbers, barcodes and logos on stainless steel, anodised aluminium, brass, copper, silver or gold. A permanent mark built to withstand wear and the outdoors.",
@@ -383,6 +414,30 @@ export const materials = {
       "La madera es uno de nuestros materiales principales desde 2007. Preparamos tu diseño vectorial y el láser sigue cada curva con precisión milimétrica, ya sea un nombre con tipografía fina, una pieza de maqueta o un mandala calado con decenas de huecos interiores. Cortamos y grabamos madera maciza, contrachapado de abedul y DM en el grosor que necesite cada proyecto.",
     "svc.madera.body":
       "No todas las maderas reaccionan igual al haz: la veta, la humedad, la densidad o la resina cambian el tono del canto y el contraste del grabado. Los tableros claros y homogéneos como el contrachapado de abedul ofrecen un contraste muy nítido; el DM queda uniforme y resulta ideal para pintar después; y la madera maciza conserva su veta natural, como en la peana del 30 aniversario de Ron Barceló (con mordida de ~1,5 mm). Ajustamos potencia y velocidad y te aconsejamos qué tablero encaja mejor.",
+    "svc.madera.maderas.title": "Cómo queda cada madera",
+    "svc.madera.maderas.lead":
+      "Cortamos y grabamos contrachapado, DM y madera maciza. Cada una responde de forma distinta al láser en tono, veta y canto.",
+    "svc.madera.maderas.1.t": "Contrachapado de abedul",
+    "svc.madera.maderas.1.d":
+      "Claro, estable y con un contraste oscuro muy limpio al grabar. Ideal para nombres, detalles de boda, posavasos, mandalas, varillas y maquetas.",
+    "svc.madera.maderas.2.t": "DM (MDF)",
+    "svc.madera.maderas.2.d":
+      "Superficie completamente uniforme, sin vetas ni nudos. Se corta con mucha precisión y es la mejor opción si vas a pintar o lacar la pieza después.",
+    "svc.madera.maderas.3.t": "Madera maciza",
+    "svc.madera.maderas.3.d":
+      "Veta natural y presencia para cajas, peanas, placas e instrumentos musicales. Ajustamos potencia y velocidad a la densidad y resina de cada madera.",
+    "svc.madera.pedido.title": "Qué necesitamos para darte precio",
+    "svc.madera.pedido.lead":
+      "Con tres datos podemos presupuestar tu pieza. Si te falta alguno, pregúntanos y te orientamos.",
+    "svc.madera.pedido.1.t": "El diseño o la idea",
+    "svc.madera.pedido.1.d":
+      "Un archivo vectorial (DXF, SVG, AI o PDF) a escala 1:1, o un boceto, foto o texto: si no tienes archivo, lo preparamos nosotros.",
+    "svc.madera.pedido.2.t": "Madera y medidas",
+    "svc.madera.pedido.2.d":
+      "Dinos si prefieres contrachapado, DM o madera maciza y el tamaño aproximado. Si traes tu propio objeto, mándanos una foto.",
+    "svc.madera.pedido.3.t": "Cantidad y acabado",
+    "svc.madera.pedido.3.d":
+      "Si es una pieza suelta o una tirada, y si lleva corte, grabado o ambos, para recomendarte el tablero más adecuado.",
     "svc.madera.points": "Por qué trabajar madera con láser",
     "svc.madera.p1.t": "Contornos y calados finos",
     "svc.madera.p1.d":
@@ -415,6 +470,13 @@ export const materials = {
       "¿Puedo llevar mi propia madera o un objeto de madera ya fabricado?",
     "svc.madera.faq.5.a":
       "Sí. Trabajamos tanto con nuestras planchas como con madera o piezas terminadas que traigas tú, como cajas, tablas, castañuelas, palas de guitarra o peanas.",
+    "svc.madera.faq.6.q": "¿El corte láser deja los bordes quemados?",
+    "svc.madera.faq.6.a":
+      "El corte deja un canto liso con un tono tostado natural. Ajustamos potencia, velocidad y asistencia de aire para mantener la cara limpia y evitar manchas de humo.",
+    "svc.madera.faq.7.q":
+      "¿Se puede pintar o barnizar la madera después de cortarla?",
+    "svc.madera.faq.7.a":
+      "Sí. Tanto el DM como el contrachapado admiten muy bien pintura, tinte o barniz tras el corte; si vas a pintarla, dínoslo para recomendarte el tablero más adecuado.",
 
     "svc.metacrilato.name": "Metacrilato",
     "svc.metacrilato.card":
@@ -618,8 +680,7 @@ export const materials = {
     "svc.metal.name": "Metal",
     "svc.metal.card":
       "Placas, chapas, números de serie y códigos QR en acero, aluminio, latón y más.",
-    "svc.metal.title":
-      "Grabado láser en metal y acero inoxidable en Valencia | Lasercom",
+    "svc.metal.title": "Grabado láser en metal y acero en Valencia | Lasercom",
     "svc.metal.description":
       "Grabado y marcado láser en acero inoxidable, aluminio, latón, cobre, oro y plata en Valencia. Corte de chapa de hasta 4 mm. Placas, números de serie y QR.",
     "svc.metal.h1": "Grabado y marcado láser en metal",

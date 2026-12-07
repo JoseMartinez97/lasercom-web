@@ -28,7 +28,7 @@ export const guides: Record<
     es: "/guias/materiales-corte-grabado-laser/",
     en: "/en/guides/laser-cutting-engraving-materials/",
     photo: "corte_laser_metacrilato_cristal_online_1",
-    services: ["madera", "metacrilato", "piel", "metal", "plastico"],
+    services: ["madera", "metacrilato", "piel", "metal", "plastico", "letras"],
   },
   "preparar-archivo": {
     es: "/guias/preparar-archivo-corte-laser/",
@@ -52,13 +52,13 @@ export const guides: Record<
     es: "/guias/grabar-joyas-regalos-laser/",
     en: "/en/guides/engraving-jewellery-gifts/",
     photo: "collar_perro_laser",
-    services: ["joyeria", "personalizado", "metal"],
+    services: ["joyeria", "personalizado", "bodas", "metal"],
   },
   "bodas-eventos": {
     es: "/guias/detalles-bodas-eventos-laser/",
     en: "/en/guides/personalised-wedding-event-favours/",
     photo: "grabado_en_crista",
-    services: ["bodas", "madera", "metacrilato"],
+    services: ["bodas", "cristal", "madera", "metacrilato", "decoracion"],
   },
 }
 

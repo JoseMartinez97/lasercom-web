@@ -101,6 +101,11 @@ export const services: Record<ServiceId, Service> = {
       "grbrado_laser_pieza_madera_4",
     ],
     related: ["bodas", "decoracion", "personalizado"],
+    sections: [
+      { id: "maderas", items: 3 },
+      { id: "pedido", items: 3 },
+    ],
+    faqs: 7,
   },
   metacrilato: {
     es: "/corte-grabado-laser-cristal-metacrilato/",
@@ -177,7 +182,7 @@ export const services: Record<ServiceId, Service> = {
     es: "/grabado-laser-plastico/",
     en: "/en/laser-engraving-plastic/",
     kind: "material",
-    photos: [],
+    photos: ["portatiles_1"],
     related: ["industrial", "metal", "empresas"],
   },
   industrial: {

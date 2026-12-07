@@ -38,7 +38,7 @@ export const site = {
 
     "home.title": "Laser cutting, engraving and marking in Valencia | Lasercom",
     "home.description":
-      "Laser workshop in Riba-roja de Túria (Valencia): engraving on all metals and plastics, metal cut up to 4 mm, and cutting and engraving in wood, acrylic and leather.",
+      "Laser workshop in Valencia: engraving on all metals and plastics, metal cut up to 4 mm, plus cutting and engraving in wood, acrylic and leather.",
     "home.readout": "Workshop in Riba-roja de Túria · Valencia · since 2007",
     "home.h1.1": "Laser cutting",
     "home.h1.2": "and engraving",
