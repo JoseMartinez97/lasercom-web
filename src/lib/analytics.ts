@@ -1,7 +1,7 @@
 // Google Analytics 4, the same property as the old WordPress site, so the
-// visit history carries on. Consent Mode v2: until the visitor accepts in the
-// cookie notice (cookie-consent.astro) GA sets no cookie and only receives
-// anonymous pings Google uses to estimate visits; accepting turns cookies on.
+// visit history carries on. Basic Consent Mode: gtag.js is never loaded and
+// nothing is sent to Google until the visitor explicitly accepts in the cookie
+// notice (cookie-consent.astro).
 //
 // In GA4 (Admin → Data streams → Enhanced measurement) turn off "Page changes
 // based on browser history events": the site moves between pages without a
@@ -54,21 +54,16 @@ function gtag(...args: unknown[]) {
 let started = false
 let currentConsent: Consent = "denied"
 
-// Sets the defaults (everything denied unless already accepted) and loads
-// gtag.js. Called once the first screen has painted, so it never competes
-// with the hero
-export function startAnalytics() {
+function bootAnalytics() {
   if (!analyticsOn || started) return
   started = true
   window.dataLayer = window.dataLayer || []
   window.gtag = gtag
-  currentConsent = storedConsent() ?? "denied"
   gtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
-    analytics_storage: currentConsent,
-    wait_for_update: 500,
+    analytics_storage: "granted",
   })
   gtag("set", "ads_data_redaction", true)
   gtag("js", new Date())
@@ -82,6 +77,14 @@ export function startAnalytics() {
   }
 }
 
+// Only loads gtag.js if the visitor already accepted cookies on a previous
+// visit. Never makes any request to Google before explicit consent
+export function startAnalytics() {
+  if (!analyticsOn || started) return
+  currentConsent = storedConsent() ?? "denied"
+  if (currentConsent === "granted") bootAnalytics()
+}
+
 export function setConsent(value: Consent) {
   const wasGranted = currentConsent === "granted"
   currentConsent = value
@@ -90,18 +93,17 @@ export function setConsent(value: Consent) {
   } catch {
     // Private mode: the choice lasts this visit only
   }
-  if (started) {
-    gtag("consent", "update", { analytics_storage: value })
-    // Re-send the current page_view when moving from denied to granted:
-    // config sets send_page_view: false, so the initial denied ping is never
-    // replayed automatically by gtag.js
-    if (value === "granted" && !wasGranted) {
+  if (value === "granted") {
+    if (!started) {
+      bootAnalytics()
+    } else if (!wasGranted) {
+      gtag("consent", "update", { analytics_storage: "granted" })
       lastPath = ""
       pageView()
     }
-  }
-  // Declining after accepting: the cookies GA already set go too
-  if (value === "denied") {
+  } else {
+    if (started) gtag("consent", "update", { analytics_storage: "denied" })
+    // Declining after accepting: the cookies GA already set go too
     for (const name of document.cookie
       .split(";")
       .map((c) => c.split("=")[0].trim()))
@@ -120,7 +122,12 @@ let lastPath = ""
 // One per page. The site swaps pages without a reload (Astro's view
 // transitions), so this runs on every astro:page-load, not just the first
 export function pageView() {
-  if (!started || location.pathname === lastPath) return
+  if (
+    !started ||
+    currentConsent !== "granted" ||
+    location.pathname === lastPath
+  )
+    return
   lastPath = location.pathname
   gtag("event", "page_view", {
     page_location: location.href,
@@ -130,7 +137,7 @@ export function pageView() {
 
 // Events GA marks as key events (the "conversions"): see docs/migracion.md
 export function track(event: string, params: Record<string, string> = {}) {
-  if (started) gtag("event", event, params)
+  if (started && currentConsent === "granted") gtag("event", event, params)
 }
 
 // A tap on any phone, WhatsApp or email link anywhere on the site
