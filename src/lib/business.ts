@@ -33,6 +33,40 @@ export const business = {
     },
     { days: ["Friday"], opens: "09:00", closes: "13:30" },
   ],
+  // National, Comunitat Valenciana and Riba-roja de Túria bank holidays
+  // (YYYY-MM-DD). Keep in sync with Google Business Profile special hours
+  holidays: [
+    // 2026
+    "2026-01-01",
+    "2026-01-06",
+    "2026-03-19",
+    "2026-04-03",
+    "2026-04-06",
+    "2026-05-01",
+    "2026-06-24",
+    "2026-08-15",
+    "2026-09-14",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-12-08",
+    "2026-12-25",
+    // 2027
+    "2027-01-01",
+    "2027-01-06",
+    "2027-03-19",
+    "2027-03-26",
+    "2027-03-29",
+    "2027-05-01",
+    "2027-06-24",
+    "2027-08-15",
+    "2027-09-14",
+    "2027-10-09",
+    "2027-10-12",
+    "2027-11-01",
+    "2027-12-06",
+    "2027-12-08",
+    "2027-12-25",
+  ],
   rating: { value: 4.5, count: 6 },
   // Towns the workshop serves, for the structured data
   areaServed: [

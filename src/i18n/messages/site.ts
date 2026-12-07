@@ -20,6 +20,7 @@ export const site = {
     "open.now": "Open now",
     "open.closes": "closes at {time}",
     "open.closed": "Closed now",
+    "open.holiday": "Closed for a bank holiday",
     "open.today": "opens today at {time}",
     "open.tomorrow": "opens tomorrow at {time}",
     "open.day": "opens on {day} at {time}",
@@ -38,13 +39,13 @@ export const site = {
 
     "home.title": "Laser cutting, engraving and marking in Valencia | Lasercom",
     "home.description":
-      "Laser workshop in Valencia: engraving on all metals and plastics, metal cut up to 4 mm, plus cutting and engraving in wood, acrylic and leather.",
+      "Laser workshop in Valencia: engraving on metals and most plastics, metal cut up to 4 mm, plus cutting and engraving in wood, acrylic and leather.",
     "home.readout": "Workshop in Riba-roja de Túria · Valencia · since 2007",
     "home.h1.1": "Laser cutting",
     "home.h1.2": "and engraving",
     "home.h1.3": "in Valencia",
     "home.lead":
-      "We engrave every kind of metal and plastic, cut metal up to 4 mm, and cut and engrave wood, acrylic and leather in our own workshop: a name for a wedding, your company logo or the serial number on an industrial part.",
+      "We engrave metals and most plastics, cut metal up to 4 mm, and cut and engrave wood, acrylic and leather in our own workshop: a name for a wedding, your company logo or the serial number on an industrial part.",
     "home.clients.title": "For businesses and for people",
     "home.clients.business.title": "Businesses and industry",
     "home.clients.business.text":
@@ -92,7 +93,7 @@ export const site = {
       "It depends on the material, the size, the engraving time and the number of units, so every quote is personalised. Send us your idea and we'll give you the price without obligation.",
     "home.faq.5.q": "Where are you and can I visit the workshop?",
     "home.faq.5.a":
-      "We are at Polígono Industrial El Oliveral, calle L, nave 41, in Riba-roja de Túria (Valencia), inside a closed estate. Call us before coming and we'll be waiting for you.",
+      "We are at Polígono Industrial El Oliveral, calle L, nave 41, in Riba-roja de Túria (Valencia), inside a gated industrial estate. Call us before coming and we'll be waiting for you.",
     "home.faq.6.q":
       "Can every piece in a run have a different name, serial number or QR code?",
     "home.faq.6.a":
@@ -110,16 +111,16 @@ export const site = {
     "close.hours.friday": "Friday: 9:00–13:30",
     "close.phone": "Phone",
     "close.email": "Email",
-    "close.estate": "Inside a closed estate",
+    "close.estate": "Inside a gated industrial estate",
 
     "footer.tagline":
       "Laser cutting, engraving and marking in Valencia since 2007.",
     "footer.services": "Services",
     "footer.company": "Lasercom",
     "footer.contact": "Contact",
-    "footer.legal.notice": "Legal notice",
-    "footer.legal.privacy": "Privacy policy",
-    "footer.legal.cookies": "Cookie policy",
+    "footer.legal.notice": "Legal notice (in Spanish)",
+    "footer.legal.privacy": "Privacy policy (in Spanish)",
+    "footer.legal.cookies": "Cookie policy (in Spanish)",
     "footer.legal.cookieSettings": "Cookie settings",
     "cookies.title": "Cookies",
     "cookies.text":
@@ -253,7 +254,7 @@ export const site = {
     "contact.direct": "Or talk to us directly",
     "contact.visit.title": "Visit the workshop",
     "contact.visit.text":
-      "If you prefer to bring the piece or see samples of materials, come and see us. We're inside a closed estate: call us before coming.",
+      "If you prefer to bring the piece or see samples of materials, come and see us. We're inside a gated industrial estate: call us before coming.",
     "contact.area.title": "Where we work",
     "contact.area.text":
       "We serve businesses and individuals in Valencia and its metropolitan area: Riba-roja de Túria, Paterna, Manises, L'Eliana, Llíria, Quart de Poblet, Aldaia, Mislata, Burjassot and Valencia city.",
@@ -291,6 +292,9 @@ export const site = {
       "WhatsApp or your email app will open with the message already written. Attach photos, sketches or your logo there.",
     "quote.note.saved":
       "We keep a copy of your request (what you write here, not your phone or email) so we can follow it up. More in the privacy policy.",
+    "quote.privacy.lead":
+      "We only use your details to reply to you. More information in our",
+    "quote.privacy.link": "privacy policy (in Spanish)",
     "quote.msg.ref": "Ref.",
     "quote.design": "Do you have the design?",
     "quote.design.file": "Yes, I have the file",
@@ -339,7 +343,8 @@ export const site = {
     "home.reviews.workshop.title": "Polígono El Oliveral, Riba-roja de Túria",
     "home.reviews.workshop.text":
       "Serving businesses and individuals across Valencia, Paterna, Manises, L'Eliana, Llíria, Quart de Poblet, Aldaia, Mislata and Burjassot.",
-    "home.reviews.workshop.note": "Closed estate · Call before visiting",
+    "home.reviews.workshop.note":
+      "Gated industrial estate · Call before visiting",
 
     "work.filter.label": "Filter projects",
     "work.filter.all": "All",
@@ -394,6 +399,7 @@ export const site = {
     "open.now": "Abierto ahora",
     "open.closes": "cierra a las {time}",
     "open.closed": "Cerrado ahora",
+    "open.holiday": "Cerrado por festivo",
     "open.today": "abre hoy a las {time}",
     "open.tomorrow": "abre mañana a las {time}",
     "open.day": "abre el {day} a las {time}",
@@ -414,13 +420,13 @@ export const site = {
 
     "home.title": "Corte, grabado y marcado láser en Valencia | Lasercom",
     "home.description":
-      "Taller láser en Riba-roja (Valencia): grabado de todo tipo de metales y plásticos, corte de metal hasta 4 mm, y corte y grabado de madera, metacrilato y piel.",
+      "Taller láser en Riba-roja (Valencia): grabado de metales y de la mayoría de plásticos, corte de metal hasta 4 mm, y corte y grabado de madera, metacrilato y piel.",
     "home.readout": "Taller en Riba-roja de Túria · Valencia · desde 2007",
     "home.h1.1": "Corte y grabado",
     "home.h1.2": "láser",
     "home.h1.3": "en Valencia",
     "home.lead":
-      "Grabamos todo tipo de metales y plásticos, cortamos metal de hasta 4 mm, y cortamos y grabamos madera, metacrilato y piel en nuestro propio taller: un nombre para una boda, el logotipo de tu empresa o el número de serie de una pieza industrial.",
+      "Grabamos metales y la mayoría de plásticos, cortamos metal de hasta 4 mm, y cortamos y grabamos madera, metacrilato y piel en nuestro propio taller: un nombre para una boda, el logotipo de tu empresa o el número de serie de una pieza industrial.",
     "home.clients.title": "Para empresas y para particulares",
     "home.clients.business.title": "Empresas e industria",
     "home.clients.business.text":
@@ -666,6 +672,9 @@ export const site = {
       "Se abrirá WhatsApp o tu correo con el mensaje ya escrito. Adjunta allí fotos, bocetos o tu logotipo.",
     "quote.note.saved":
       "Guardamos una copia de tu petición (lo que escribes aquí, no tu teléfono ni tu correo) para hacerle seguimiento. Más en la política de privacidad.",
+    "quote.privacy.lead":
+      "Usaremos tus datos solo para responderte. Más información en la",
+    "quote.privacy.link": "política de privacidad",
     "quote.msg.ref": "Ref.",
     "quote.design": "¿Tienes el diseño?",
     "quote.design.file": "Sí, tengo el archivo",

@@ -163,7 +163,7 @@ export const work = [
     slug: "nebrija",
     filters: ["business"],
     photos: ["nebrija_1", "nebrija_2"],
-    service: "empresas",
+    service: "industrial",
   },
   {
     slug: "saab",

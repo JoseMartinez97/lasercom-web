@@ -9,28 +9,28 @@ import { cn } from "@/lib/utils"
 interface Props {
   lang: Lang
   class?: string
+  showNote?: boolean
 }
-const { lang, class: className } = Astro.props
+const { lang, class: className, showNote = false } = Astro.props
 const t = useTranslations(lang)
 const strings = {
   open: t("open.now"),
   closes: t("open.closes"),
   closed: t("open.closed"),
+  holiday: t("open.holiday"),
   today: t("open.today"),
   tomorrow: t("open.tomorrow"),
   day: t("open.day"),
 }
 ---
 
-<p
-  data-open-status={JSON.stringify(strings)}
-  class={cn(
-    "group/open readout flex min-h-[1.05rem] items-center gap-2.5 not-data-ready:invisible",
-    className
-  )}
-  title={t("open.note")}
->
-  <span class="size-2 shrink-0 rounded-full bg-muted-foreground group-data-open/open:bg-(--status-open) group-data-open/open:shadow-[0_0_0_4px_color-mix(in_oklab,var(--status-open)_20%,transparent)]"></span>
-  <span data-open-text></span>
-  <span class="sr-only">({t("open.note")})</span>
-</p>
+<div class={cn("flex flex-col gap-1", className)}>
+  <p
+    data-open-status={JSON.stringify(strings)}
+    class="group/open readout flex min-h-[1.05rem] items-center gap-2.5 not-data-ready:invisible"
+  >
+    <span class="size-2 shrink-0 rounded-full bg-muted-foreground group-data-open/open:bg-(--status-open) group-data-open/open:shadow-[0_0_0_4px_color-mix(in_oklab,var(--status-open)_20%,transparent)]"></span>
+    <span data-open-text></span>
+  </p>
+  {showNote && <p class="text-xs text-muted-foreground">{t("open.note")}</p>}
+</div>

@@ -9,8 +9,8 @@ Cuando alguien nos pide «algo con láser», casi siempre está pensando en una 
 En el corte, el rayo atraviesa el material de lado a lado siguiendo una línea continua. El resultado es una pieza suelta con la forma exacta del dibujo: un nombre recortado, un mandala, una letra corporativa, un escudo fallero o las paredes de una maqueta.
 
 - **Qué se ve:** un contorno limpio y preciso. En madera el canto queda tostado, de un marrón oscuro característico; en metacrilato el canto queda pulido y brillante sin repaso manual.
-- **Qué necesita:** un dibujo de líneas cerradas (**vectorial**). La máquina recorre el contorno una a una, a escala real 1:1.
-- **Tolerancia y encajes:** el haz tiene un grosor mínimo (la llamada *sangría* o *kerf*), normalmente de décimas de milímetro. En piezas sueltas no se nota, pero en maquetas o cajas con ranuras de encaje conviene ajustar los huecos al grosor real de la plancha.
+- **Qué necesita:** un dibujo de líneas cerradas (**vectorial**). La máquina recorre las líneas una a una, a escala real 1:1.
+- **Tolerancia y encajes:** el haz tiene un grosor mínimo (el *ancho de corte* o *kerf*), normalmente de décimas de milímetro. En piezas sueltas no se nota, pero en maquetas o cajas con ranuras de encaje conviene ajustar los huecos al grosor real de la plancha.
 - **Para qué sirve:** siluetas, letras corpóreas, posavasos calados, plantillas, juntas técnicas, decoración y maquetas.
 
 ## Grabado láser: el diseño queda en la superficie

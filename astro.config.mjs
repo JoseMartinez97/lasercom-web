@@ -122,9 +122,9 @@ async function prefixBase(dir) {
 export default defineConfig({
   site: process.env.SITE_URL || site,
   base: base || "/",
-  // Every page ships its CSS in the HTML: no render-blocking request
+  // Externalise shared CSS so browsers and CDNs cache it across navigations
   build: {
-    inlineStylesheets: "always",
+    inlineStylesheets: "auto",
   },
   vite: {
     plugins: [tailwindcss()],

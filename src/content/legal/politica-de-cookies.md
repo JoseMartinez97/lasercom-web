@@ -15,7 +15,7 @@ La web de Lasercom solo usa cookies de **Google Analytics**, y únicamente si la
 | `_ga`      | Google (Google Analytics) | Distinguir visitantes de forma anónima | 2 años   |
 | `_ga_<id>` | Google (Google Analytics) | Mantener el estado de la visita        | 2 años   |
 
-Si rechazas las cookies, Google Analytics no guarda ninguna cookie en tu navegador. Solo recibe avisos anónimos, sin identificadores, que Google usa para estimar el número total de visitas.
+Si rechazas las cookies (o mientras no las aceptes), Google Analytics no se carga ni envía ningún dato a Google.
 
 Además, la web guarda tu elección (aceptar o rechazar) en el almacenamiento de tu navegador, con el nombre `lasercom-consent`, para no volver a preguntarte en cada página. Es un dato técnico, no identifica a nadie y te lo volvemos a preguntar pasados 13 meses.
 

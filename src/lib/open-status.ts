@@ -1,8 +1,7 @@
 import { business } from "@/lib/business"
 
-// "Open now · closes at 13:30" from the published hours, in the workshop's
-// time zone whatever the visitor's. Bank holidays are not known here, so the
-// line speaks of the usual hours (see the strings in i18n/messages/site.ts)
+// "Open now · closes at 13:30" from the published hours and bank holidays,
+// in the workshop's time zone whatever the visitor's.
 const ZONE = "Europe/Madrid"
 const DAYS = [
   "Sunday",
@@ -13,11 +12,13 @@ const DAYS = [
   "Friday",
   "Saturday",
 ] as const
+const HOLIDAYS = new Set<string>(business.holidays)
 
 type Strings = {
   open: string
   closes: string
   closed: string
+  holiday: string
   today: string
   tomorrow: string
   day: string
@@ -39,6 +40,9 @@ const slots = (day: number) =>
 function madridNow() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
     weekday: "long",
     hour: "2-digit",
     minute: "2-digit",
@@ -46,9 +50,20 @@ function madridNow() {
   }).formatToParts(new Date())
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ""
   return {
+    year: Number(get("year")),
+    month: Number(get("month")),
+    date: Number(get("day")),
     day: DAYS.indexOf(get("weekday") as (typeof DAYS)[number]),
     now: Number(get("hour")) * 60 + Number(get("minute")),
   }
+}
+
+function isoDate(year: number, month: number, date: number, ahead: number) {
+  const d = new Date(Date.UTC(year, month - 1, date + ahead))
+  const y = d.getUTCFullYear()
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0")
+  const day = String(d.getUTCDate()).padStart(2, "0")
+  return `${y}-${m}-${day}`
 }
 
 const dayName = (lang: string, day: number) =>
@@ -58,28 +73,33 @@ const dayName = (lang: string, day: number) =>
   )
 
 export function openStatus(lang: string, s: Strings) {
-  const { day, now } = madridNow()
-  const current = slots(day).find(
-    (slot) => minutes(slot.opens) <= now && now < minutes(slot.closes)
-  )
-  if (current)
-    return {
-      open: true,
-      text: `${s.open} · ${s.closes.replace("{time}", shortTime(current.closes))}`,
-    }
-  for (let ahead = 0; ahead < 8; ahead++) {
+  const { year, month, date, day, now } = madridNow()
+  const isTodayHoliday = HOLIDAYS.has(isoDate(year, month, date, 0))
+  if (!isTodayHoliday) {
+    const current = slots(day).find(
+      (slot) => minutes(slot.opens) <= now && now < minutes(slot.closes)
+    )
+    if (current)
+      return {
+        open: true,
+        text: `${s.open} · ${s.closes.replace("{time}", shortTime(current.closes))}`,
+      }
+  }
+  const closedLabel = isTodayHoliday ? s.holiday : s.closed
+  for (let ahead = 0; ahead < 14; ahead++) {
+    if (HOLIDAYS.has(isoDate(year, month, date, ahead))) continue
     const d = (day + ahead) % 7
     const next = slots(d).find((slot) => ahead > 0 || minutes(slot.opens) > now)
     if (!next) continue
     const when = ahead === 0 ? s.today : ahead === 1 ? s.tomorrow : s.day
     return {
       open: false,
-      text: `${s.closed} · ${when
+      text: `${closedLabel} · ${when
         .replace("{day}", dayName(lang, d))
         .replace("{time}", shortTime(next.opens))}`,
     }
   }
-  return { open: false, text: s.closed }
+  return { open: false, text: closedLabel }
 }
 
 // Fills every [data-open-status] on the page (components/custom/open-status)

@@ -460,6 +460,17 @@ export function QuoteBuilder({
           {t("quote.note")}
           {ref && <> {t("quote.note.saved")}</>}
         </p>
+        <p className="text-xs text-muted-foreground">
+          {t("quote.privacy.lead")}{" "}
+          <a
+            href="/politica-de-privacidad/"
+            hrefLang="es"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            {t("quote.privacy.link")}
+          </a>
+          .
+        </p>
       </div>
     </form>
   )

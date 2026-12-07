@@ -416,10 +416,13 @@ const specs = [
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
+    const smallOrTouch = window.matchMedia(
+      "(max-width: 767px), (pointer: coarse)"
+    ).matches
     const saveData =
       (navigator as Navigator & { connection?: { saveData?: boolean } })
         .connection?.saveData === true
-    const skipAutoplay = reducedMotion || saveData
+    const skipAutoplay = reducedMotion || saveData || smallOrTouch
 
     let userPaused = skipAutoplay
     let inView = true

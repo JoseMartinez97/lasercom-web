@@ -43,6 +43,11 @@ const imageUrl = async (name: string | undefined) =>
   name
     ? `${origin}${(await getImage({ src: photo(name), width: 1200, format: "jpg" })).src}`
     : undefined
+// Social sharing card: always 1200×630 (1.91:1) so WhatsApp/LinkedIn/X never crop vertically
+const ogCardUrl = async (name: string | undefined) =>
+  name
+    ? `${origin}${(await getImage({ src: photo(name), width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 })).src}`
+    : undefined
 if (page.service) {
   const id = page.service
   jsonLd.push(
@@ -101,11 +106,11 @@ if (page.guide) {
     publisher: { "@id": `${origin}/#business` },
   })
 }
-// What a shared link shows: the page's own lead photo where it has one
+// What a shared link shows: the page's own lead photo cropped to 1200×630
 const ogImage = page.service
-  ? await imageUrl(services[page.service].photos[0])
+  ? await ogCardUrl(services[page.service].photos[0])
   : page.guide
-    ? await imageUrl(guides[page.guide].photo)
+    ? await ogCardUrl(guides[page.guide].photo)
     : undefined
 const guidesPath = lang === "en" ? "/en/guides/" : "/guias/"
 const crumbName = page.service
