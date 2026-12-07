@@ -173,22 +173,23 @@ const relatedGuideIds: GuideId[] = [
         {section.lead}
       </p>
     </div>
-    <dl data-rows class="grid md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
+    <ul data-rows class="grid md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
       {section.items.map((item) => (
-        <div data-row class="relative flex flex-col gap-2 py-8">
+        <li data-row class="relative flex flex-col gap-2 py-8">
           <span
             data-row-line
+            aria-hidden="true"
             class="absolute inset-x-0 top-0 h-px origin-left bg-border"
           />
-          <dt data-row-cell class="text-2xl font-bold tracking-tight">
+          <h3 data-row-cell class="text-2xl font-bold tracking-tight">
             {item.t}
-          </dt>
-          <dd data-row-cell class="text-muted-foreground md:text-lg">
+          </h3>
+          <p data-row-cell class="text-muted-foreground md:text-lg">
             {item.d}
-          </dd>
-        </div>
+          </p>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 ))}
 
