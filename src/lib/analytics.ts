@@ -52,6 +52,7 @@ function gtag(...args: unknown[]) {
 }
 
 let started = false
+let currentConsent: Consent = "denied"
 
 // Sets the defaults (everything denied unless already accepted) and loads
 // gtag.js. Called once the first screen has painted, so it never competes
@@ -61,12 +62,12 @@ export function startAnalytics() {
   started = true
   window.dataLayer = window.dataLayer || []
   window.gtag = gtag
-  const consent = storedConsent() ?? "denied"
+  currentConsent = storedConsent() ?? "denied"
   gtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
-    analytics_storage: consent,
+    analytics_storage: currentConsent,
     wait_for_update: 500,
   })
   gtag("set", "ads_data_redaction", true)
@@ -82,12 +83,23 @@ export function startAnalytics() {
 }
 
 export function setConsent(value: Consent) {
+  const wasGranted = currentConsent === "granted"
+  currentConsent = value
   try {
     localStorage.setItem(storageKey, JSON.stringify({ value, at: Date.now() }))
   } catch {
     // Private mode: the choice lasts this visit only
   }
-  if (started) gtag("consent", "update", { analytics_storage: value })
+  if (started) {
+    gtag("consent", "update", { analytics_storage: value })
+    // Re-send the current page_view when moving from denied to granted:
+    // config sets send_page_view: false, so the initial denied ping is never
+    // replayed automatically by gtag.js
+    if (value === "granted" && !wasGranted) {
+      lastPath = ""
+      pageView()
+    }
+  }
   // Declining after accepting: the cookies GA already set go too
   if (value === "denied") {
     for (const name of document.cookie
