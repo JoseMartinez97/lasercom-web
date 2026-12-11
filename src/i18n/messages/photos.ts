@@ -1,6 +1,8 @@
 // Alt text for every photo in src/assets/work, by file name
 export const photos = {
   en: {
+    "photo.ktf_5":
+      "Key-shaped metal keyrings engraved with a logo and lettering.",
     "photo.ktf_3":
       "Stack of metal keychains with engraved tree and compass design",
     "photo.ktf_4": "Metal keychains with engraved text and sun at the end",
@@ -124,6 +126,8 @@ export const photos = {
       "Black acrylic business cards with engraved text",
   },
   es: {
+    "photo.ktf_5":
+      "Llaveros metálicos con forma de llave grabados con logotipo y texto.",
     "photo.ktf_3":
       "Pila de llaveros de metal con diseño grabado de árbol y brújula",
     "photo.ktf_4": "Llaveros metálicos con texto grabado y sol en el extremo",

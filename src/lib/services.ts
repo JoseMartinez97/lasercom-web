@@ -159,6 +159,7 @@ export const services: Record<ServiceId, Service> = {
     en: "/en/laser-engraving-metal-stainless-steel/",
     kind: "material",
     photos: [
+      "ktf_5",
       "ktf_3",
       "ktf_4",
       "ktf_1",
