@@ -11,6 +11,7 @@ export const guideIds = [
   "acero-inoxidable",
   "joyeria-regalos",
   "bodas-eventos",
+  "maquetas",
 ] as const
 export type GuideId = (typeof guideIds)[number]
 
@@ -60,7 +61,13 @@ export const guides: Record<
     photo: "grabado_en_crista",
     services: ["bodas", "cristal", "madera", "metacrilato", "decoracion"],
   },
+  maquetas: {
+    es: "/guias/corte-laser-maquetas-arquitectura/",
+    en: "/en/guides/laser-cutting-architectural-models/",
+    photo: "maqueta_escala_metacrilato_1",
+    services: ["metacrilato", "madera", "personalizado", "decoracion"],
+  },
 }
 
 // When the guides were last revised, for readers and for the Article data
-export const guidesUpdated = "2026-11-15"
+export const guidesUpdated = "2026-12-14"

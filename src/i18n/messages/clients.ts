@@ -145,12 +145,13 @@ export const clients = {
     "svc.joyeria.name": "Jewellery engraving",
     "svc.joyeria.card":
       "Names, dates and photos on bracelets, rings, medals and pendants in gold and silver.",
-    "svc.joyeria.title": "Laser engraving on jewellery in Valencia | Lasercom",
+    "svc.joyeria.title":
+      "Engrave bracelets, rings & jewellery in Valencia | Lasercom",
     "svc.joyeria.description":
-      "Laser engraving of names, dates and portrait photos on gold, silver and steel bracelets, rings, medals and pendants in Valencia. Urgent orders when possible.",
+      "Laser engraving for bracelets, rings, wedding bands and photo medals in gold, silver, steel or titanium in Valencia. Bring your own piece, from one unit.",
     "svc.joyeria.h1": "Laser engraving on jewellery",
     "svc.joyeria.lead":
-      "Names, dates, fingerprints and portraits on bracelets, rings, medals, watches and pendants in gold, silver or steel — without scratching or deforming the piece.",
+      "Engrave bracelets, rings, wedding bands, photo medals and watch backs in gold, silver, steel, brass or titanium at our Valencia workshop — without scratching or deforming your piece.",
     "svc.joyeria.intro":
       "Jewellery carries sentimental value, so mechanical burins or clamps aren't always ideal. Because laser engraving works without touching the metal, we mark delicate gold, sterling silver, titanium and stainless-steel pieces with crisp lettering — even tiny dates inside wedding bands or fine scripts on narrow bracelets.",
     "svc.joyeria.body":
@@ -170,10 +171,12 @@ export const clients = {
       "We help choose font style, spacing and placement so the message reads cleanly at real scale.",
     "svc.joyeria.uses":
       "Bracelets and bangles · Rings and wedding bands · Medals with portrait photo · Pendants · Watch backs · Pet ID tags",
-    "svc.joyeria.faq.1.q": "Can I bring a piece of jewellery I already bought?",
+    "svc.joyeria.faq.1.q":
+      "Can I bring a bracelet, ring or medal I already bought?",
     "svc.joyeria.faq.1.a":
-      "Yes, that's what most customers do. Bring it to our Riba-roja workshop or send us a photo first so we can check its shape, metal and engraving area.",
-    "svc.joyeria.faq.2.q": "Do you accept urgent jewellery engravings?",
+      "Yes, that's what most customers do, even for a single piece. Bring it to our Riba-roja de Túria (Valencia) workshop or send us a photo on WhatsApp first so we can check its shape, metal and engraving area.",
+    "svc.joyeria.faq.2.q":
+      "Do you accept urgent bracelet or jewellery engravings in Valencia?",
     "svc.joyeria.faq.2.a":
       "Whenever our workshop schedule allows. Call or message us on WhatsApp with the date you need it and we'll give you an immediate answer.",
     "svc.joyeria.faq.3.q":
@@ -186,7 +189,7 @@ export const clients = {
       "Yes. Write or draw with a dark pen on plain white paper, take a straight, well-lit photo of it, and we convert it cleanly for the laser.",
     "svc.joyeria.faq.5.q": "Which jewellery metals can you engrave?",
     "svc.joyeria.faq.5.a":
-      "Gold, sterling silver, stainless steel, brass, copper and titanium, as well as coated or anodised metal pet tags.",
+      "We engrave bangles, cuffs, rings, wedding bands, medals and watch backs in gold, sterling silver, stainless steel, brass, copper and titanium, as well as coated or anodised metal pet tags.",
 
     "svc.letras.name": "Corporate letters and signs",
     "svc.letras.card":
@@ -482,12 +485,13 @@ export const clients = {
     "svc.joyeria.name": "Grabado en joyería",
     "svc.joyeria.card":
       "Nombres, fechas y fotos en pulseras, anillos, medallas y colgantes de oro y plata.",
-    "svc.joyeria.title": "Grabado láser en joyería en Valencia | Lasercom",
+    "svc.joyeria.title":
+      "Grabar pulseras, anillos y joyería en Valencia | Lasercom",
     "svc.joyeria.description":
-      "Grabado láser de nombres, fechas y fotografías en pulseras, anillos, medallas y colgantes de oro, plata y acero en Valencia. También encargos urgentes.",
+      "Grabar pulseras, anillos, alianzas y medallas con foto en oro, plata, acero o titanio en Valencia. Trae tu propia joya desde una unidad; pide presupuesto.",
     "svc.joyeria.h1": "Grabado láser en joyería",
     "svc.joyeria.lead":
-      "Nombres, fechas, firmas y retratos en pulseras, anillos, medallas, relojes y colgantes de oro, plata o acero — sin rayar ni deformar la pieza.",
+      "Grabar pulseras, anillos, alianzas, medallas con foto y traseras de relojes en oro, plata, acero, latón o titanio en nuestro taller de Valencia — sin rayar ni deformar tu pieza.",
     "svc.joyeria.intro":
       "Las joyas suelen ser piezas delicadas o con un valor sentimental irreemplazable. Al grabar con láser sin ningún contacto físico, marcamos oro, plata de ley, acero inoxidable y titanio con una nitidez imposible para un buril manual: desde fechas diminutas en el interior de una alianza hasta caligrafías finas en esclavas y colgantes.",
     "svc.joyeria.body":
@@ -507,10 +511,12 @@ export const clients = {
       "Te orientamos sobre qué letra, tamaño y posición lucen mejor según el espacio real de la pieza.",
     "svc.joyeria.uses":
       "Pulseras y esclavas · Anillos y alianzas · Medallas con foto · Colgantes · Traseras de relojes · Chapas para mascotas",
-    "svc.joyeria.faq.1.q": "¿Podéis grabar una joya que ya he comprado?",
+    "svc.joyeria.faq.1.q":
+      "¿Podéis grabar una pulsera, anillo o medalla que ya he comprado?",
     "svc.joyeria.faq.1.a":
-      "Sí, es lo más habitual. Tráela a nuestro taller de Riba-roja o mándanos antes una foto para comprobar el metal, la curvatura y el espacio disponible.",
-    "svc.joyeria.faq.2.q": "¿Hacéis grabados urgentes de joyas?",
+      "Sí, es lo más habitual, incluso desde una sola unidad. Tráela a nuestro taller de Riba-roja de Túria (Valencia) o mándanos antes una foto por WhatsApp para comprobar el metal, la curvatura y el espacio disponible.",
+    "svc.joyeria.faq.2.q":
+      "¿Hacéis grabados urgentes de pulseras o joyas en Valencia?",
     "svc.joyeria.faq.2.a":
       "Siempre que el calendario del taller nos lo permite. Llámanos o escríbenos por WhatsApp diciéndonos para qué día lo necesitas y te respondemos al momento.",
     "svc.joyeria.faq.3.q":
@@ -523,7 +529,7 @@ export const clients = {
       "Sí. Escríbelo con rotulador negro sobre papel blanco liso, hazle una foto cenital bien iluminada y la preparamos tal cual para el láser.",
     "svc.joyeria.faq.5.q": "¿Qué metales de joyería trabajáis?",
     "svc.joyeria.faq.5.a":
-      "Oro, plata de ley, acero inoxidable, latón, cobre y titanio, además de chapas anodizadas o lacadas.",
+      "Grabamos pulseras rígidas, esclavas, anillos, alianzas, medallas y traseras de relojes en oro, plata de ley, acero inoxidable, latón, cobre y titanio, además de chapas anodizadas o lacadas.",
 
     "svc.letras.name": "Letras corporativas y rótulos",
     "svc.letras.card":

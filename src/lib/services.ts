@@ -177,7 +177,7 @@ export const services: Record<ServiceId, Service> = {
       { id: "metales", items: 5 },
       { id: "tecnicas", items: 3 },
     ],
-    faqs: 7,
+    faqs: 9,
   },
   plastico: {
     es: "/grabado-laser-plastico/",

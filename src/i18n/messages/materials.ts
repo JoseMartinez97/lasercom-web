@@ -158,10 +158,10 @@ export const materials = {
       "Glasses, bottles, jugs and mirrors with a frosted engraving that never wears off.",
     "svc.cristal.title": "Laser engraving on glass in Valencia | Lasercom",
     "svc.cristal.description":
-      "Laser engraving on wine glasses, flutes, bottles, jugs and mirrors in Valencia: a permanent white frosted finish, with a different name on each glass if needed.",
+      "Laser engraving on crystal wine and champagne glasses, bottles and mirrors in Valencia. Bring your own glasses from one unit: permanent frosted finish.",
     "svc.cristal.h1": "Laser engraving on glass and drinking glasses",
     "svc.cristal.lead":
-      "Wedding flutes, bottles, jugs, mirrors and glasses with your business logo. The laser leaves a white frosted engraving in the glass itself, which does not peel or wash off.",
+      "Engrave crystal glasses for weddings, anniversaries or gifts, plus bottles, jugs, mirrors and branded glassware at our Valencia workshop. The laser leaves a permanent white frosted finish that never washes off.",
     "svc.cristal.intro":
       "A laser does not cut glass: it engraves it. The beam fractures the very top of the surface and leaves a permanent white frosted finish, with no templates, masks or sandblasting. Because the design goes straight from the digital file to the glass, every piece can carry a different name with no moulds to make, which suits short runs and one-off gifts.",
     "svc.cristal.body":
@@ -279,12 +279,12 @@ export const materials = {
     "svc.metal.title":
       "Metal & stainless steel laser engraving, Valencia | Lasercom",
     "svc.metal.description":
-      "Laser engraving & marking on stainless steel, aluminium, brass, copper, gold and silver in Valencia. Sheet metal cut up to 4 mm. Plates, serials and QR.",
+      "Laser engraving and marking on stainless steel 304/316, brass, aluminium and copper in Valencia. QR codes, serial numbers, plates and metal cut up to 4 mm.",
     "svc.metal.h1": "Laser engraving and marking on metal",
     "svc.metal.lead":
       "Plaques, tags, serial numbers, barcodes and logos on stainless steel, anodised aluminium, brass, copper, silver or gold. A permanent mark built to withstand wear and the outdoors.",
     "svc.metal.intro":
-      "Laser marking gives metals a crisp, permanent finish without inks, acids or mechanical stamping. Applications range from industrial traceability — serial numbers, DataMatrix/QR codes and rating plates — to metal business cards, trophies, pet tags and personalised jewellery.",
+      "Laser marking and engraving give metals — stainless steel 304/316, brass, anodised aluminium and copper — a crisp, permanent finish without inks, acids or mechanical stamping. Applications range from industrial traceability with sequential serial numbers, DataMatrix/QR codes and rating plates to brass plaques, metal business cards, trophies, pet tags and personalised jewellery.",
     "svc.metal.body":
       "We mark and engrave every metal with our fibre laser: stainless steel, anodised or lacquered aluminium, brass, copper, titanium, sterling silver and gold. With laser annealing on stainless steel we produce a dark, high-contrast mark right at the surface without removing material or compromising corrosion resistance. The same laser also cuts sheet metal up to 4 mm thick.",
     "svc.metal.metales.title": "How each metal turns out",
@@ -354,6 +354,14 @@ export const materials = {
     "svc.metal.faq.7.q": "What file do I need to engrave a logo on metal?",
     "svc.metal.faq.7.a":
       "A vector file is best (SVG, PDF, AI or DXF). If you only have an image or a sketch, send it anyway: we prepare it. More in our guide to preparing your file.",
+    "svc.metal.faq.8.q":
+      "Does laser engraving on 304 or 316 stainless steel affect corrosion resistance?",
+    "svc.metal.faq.8.a":
+      "Not when done with laser annealing. This technique darkens the surface of 304 or 316 stainless steel without removing material or breaking its passive corrosion-resistant layer, so the piece keeps resisting moisture, washing and outdoor use.",
+    "svc.metal.faq.9.q":
+      "Can you engrave QR codes, barcodes and sequential serial numbers on stainless steel or brass plates?",
+    "svc.metal.faq.9.a":
+      "Yes. We engrave QR codes, DataMatrix, barcodes and sequential serial numbers on stainless steel, brass and anodised aluminium plates directly from your list. We adjust size and contrast so they scan cleanly with a phone or an industrial reader.",
     "svc.plastico.name": "Plastic",
     "svc.plastico.card":
       "Logos, serial numbers, references and QR codes engraved on plastic parts and housings.",
@@ -559,10 +567,10 @@ export const materials = {
     "svc.cristal.title":
       "Grabado láser en cristal y copas en Valencia | Lasercom",
     "svc.cristal.description":
-      "Grabado láser en copas, botellas, jarras y espejos en Valencia: un esmerilado blanco permanente, con un nombre distinto en cada copa si lo necesitas.",
+      "Grabar copas de cristal, vino y cava, botellas y espejos con láser en Valencia. Trae tus propias copas desde una unidad: esmerilado blanco que no se borra.",
     "svc.cristal.h1": "Grabado láser en cristal y copas",
     "svc.cristal.lead":
-      "Copas de boda, botellas, jarras, espejos y vasos con el logotipo de tu negocio. El láser deja un esmerilado blanco en el propio vidrio, que no se despega ni se va al lavarlo.",
+      "Grabar copas de cristal para bodas, aniversarios o regalos, además de botellas, jarras, espejos y vasos con tu logotipo en nuestro taller de Valencia. El láser deja un esmerilado blanco permanente que no se despega al lavarlo.",
     "svc.cristal.intro":
       "El láser no corta el cristal: lo graba. El haz microfractura la superficie y deja un esmerilado blanco permanente, sin plantillas ni pantallas de arena. Como el diseño pasa directo del archivo digital al vidrio, cada pieza puede llevar un nombre distinto sin hacer moldes, y eso lo hace ideal para tiradas cortas y regalos únicos.",
     "svc.cristal.body":
@@ -682,12 +690,12 @@ export const materials = {
       "Placas, chapas, números de serie y códigos QR en acero, aluminio, latón y más.",
     "svc.metal.title": "Grabado láser en metal y acero en Valencia | Lasercom",
     "svc.metal.description":
-      "Grabado y marcado láser en acero inoxidable, aluminio, latón, cobre, oro y plata en Valencia. Corte de chapa de hasta 4 mm. Placas, números de serie y QR.",
+      "Grabado láser en metal, acero inoxidable 304/316, latón, aluminio y cobre en Valencia. Códigos QR, números de serie, placas y corte de chapa hasta 4 mm.",
     "svc.metal.h1": "Grabado y marcado láser en metal",
     "svc.metal.lead":
       "Placas, chapas, números de serie, códigos de barras y logotipos en acero inoxidable, aluminio anodizado, latón, cobre, plata u oro. Un marcado permanente que aguanta el uso y la intemperie.",
     "svc.metal.intro":
-      "El grabado y marcado láser en metal permite identificar y personalizar metales blandos y duros de forma limpia y definitiva, sin tintas, etiquetas ni punzones. Trabajamos desde trazabilidad industrial —números de serie, códigos QR, códigos de barras y placas de características— hasta tarjetas metálicas de visita, trofeos, chapas para mascotas y joyería.",
+      "El grabado y marcado láser en metal permite identificar y personalizar acero inoxidable 304/316, latón, aluminio anodizado o cobre de forma limpia y definitiva, sin tintas, etiquetas ni punzones. Trabajamos desde trazabilidad industrial —números de serie correlativos, códigos QR, DataMatrix, códigos de barras y placas de características— hasta placas de latón, tarjetas metálicas, trofeos, chapas para mascotas y joyería.",
     "svc.metal.body":
       "Marcamos y grabamos todos los metales con nuestro láser de fibra: acero inoxidable, aluminio anodizado o lacado, latón, cobre, titanio, plata de ley y oro. Con el recocido láser en acero inoxidable logramos una marca oscura de alto contraste a ras de superficie, sin arrancar material ni reducir su resistencia a la corrosión. El mismo láser corta además chapa metálica de hasta 4 mm de grosor.",
     "svc.metal.metales.title": "Cómo queda cada metal",
@@ -759,6 +767,14 @@ export const materials = {
       "¿Qué archivo necesito para grabar un logotipo en metal?",
     "svc.metal.faq.7.a":
       "Lo ideal es un archivo vectorial (SVG, PDF, AI o DXF). Si solo tienes una imagen o un boceto, mándalo igualmente: lo preparamos nosotros. Más detalles en la guía para preparar el archivo.",
+    "svc.metal.faq.8.q":
+      "¿El grabado láser en acero inoxidable 304 o 316 afecta a su resistencia a la corrosión?",
+    "svc.metal.faq.8.a":
+      "No si se hace mediante recocido láser. Esta técnica oscurece la superficie del acero inoxidable 304 o 316 sin arrancar material ni romper su capa pasiva anticorrosión, por lo que la pieza sigue resistiendo humedad, lavados e intemperie.",
+    "svc.metal.faq.9.q":
+      "¿Podéis grabar códigos QR, códigos de barras y números de serie en placas de acero inoxidable o latón?",
+    "svc.metal.faq.9.a":
+      "Sí. Grabamos códigos QR, DataMatrix, códigos de barras y numeración correlativa en placas de acero inoxidable, latón y aluminio anodizado a partir de tu listado. Ajustamos el tamaño y el contraste para que se lean bien con el móvil o con un escáner industrial.",
     "svc.plastico.name": "Plástico",
     "svc.plastico.card":
       "Logotipos, números de serie, referencias y QR grabados en piezas y carcasas de plástico.",

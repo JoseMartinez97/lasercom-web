@@ -75,6 +75,7 @@ const localBusiness = {
   "@type": "LocalBusiness",
   "@id": businessId,
   name: business.name,
+  legalName: business.legalName,
   description: ui[lang]["home.description"],
   url: `${siteOrigin}/`,
   logo: `${siteOrigin}/favicon/apple-touch-icon.png`,
@@ -93,20 +94,33 @@ const localBusiness = {
   geo: { "@type": "GeoCoordinates", ...business.geo },
   hasMap: business.mapsUrl,
   sameAs: [business.mapsUrl],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: business.phone,
+      contactType: "customer service",
+      areaServed: business.country,
+      availableLanguage: ["es", "en"],
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: business.landline,
+      contactType: "customer service",
+      areaServed: business.country,
+      availableLanguage: ["es", "en"],
+    },
+  ],
   openingHoursSpecification: business.hours.map(({ days, opens, closes }) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: days,
     opens,
     closes,
   })),
-  areaServed: business.areaServed.map((name) => ({ "@type": "City", name })),
-  knowsAbout: [
-    ui[lang]["svc.madera.h1"],
-    ui[lang]["svc.metacrilato.h1"],
-    ui[lang]["svc.piel.h1"],
-    ui[lang]["svc.metal.h1"],
-    ui[lang]["svc.industrial.h1"],
+  areaServed: [
+    ...business.areaServed.map((name) => ({ "@type": "City", name })),
+    { "@type": "AdministrativeArea", name: business.region },
   ],
+  knowsAbout: serviceIds.map((id) => ui[lang][`svc.${id}.h1`]),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: ui[lang]["footer.services"],
@@ -115,6 +129,7 @@ const localBusiness = {
       itemOffered: {
         "@type": "Service",
         name: ui[lang][`svc.${id}.h1`],
+        description: ui[lang][`svc.${id}.card`],
         url: `${siteOrigin}${lang === "en" ? services[id].en : services[id].es}`,
       },
     })),

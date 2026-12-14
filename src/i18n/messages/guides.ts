@@ -75,6 +75,14 @@ export const guides = {
     "guide.bodas-eventos.lead":
       "From wooden place cards with each guest's name to frosted champagne flutes: choosing materials, sending your guest list and approving the proof before cutting.",
     "guide.bodas-eventos.minutes": "5",
+    "guide.maquetas.title":
+      "Laser cutting architectural & scale models | Lasercom",
+    "guide.maquetas.description":
+      "Practical guide to laser cutting architectural and scale models in Valencia: birch plywood, MDF, acrylic and cardboard, 1:1 CAD files and slot tolerances.",
+    "guide.maquetas.h1": "Laser cutting for architectural and scale models",
+    "guide.maquetas.lead":
+      "Which materials work best for scale models, how to prepare 1:1 CAD plans in millimetres and how to avoid loose slots or fragile bridges before cutting.",
+    "guide.maquetas.minutes": "5",
   },
   es: {
     "nav.guides": "Guías",
@@ -149,5 +157,13 @@ export const guides = {
     "guide.bodas-eventos.lead":
       "Desde meseros de madera con el nombre de cada invitado hasta copas de brindis esmeriladas: cómo elegir material, mandar el listado y aprobar la maqueta.",
     "guide.bodas-eventos.minutes": "5",
+    "guide.maquetas.title":
+      "Corte láser para maquetas en Valencia | Lasercom",
+    "guide.maquetas.description":
+      "Guía de corte láser para maquetas de arquitectura y escala en Valencia: contrachapado, DM, metacrilato y cartón, archivos CAD 1:1 y ajuste de ranuras.",
+    "guide.maquetas.h1": "Corte láser para maquetas de arquitectura y a escala",
+    "guide.maquetas.lead":
+      "Qué materiales funcionan mejor en una maqueta, cómo preparar planos CAD a escala 1:1 en milímetros y cómo evitar holguras o piezas frágiles antes de cortar.",
+    "guide.maquetas.minutes": "5",
   },
 } as const
