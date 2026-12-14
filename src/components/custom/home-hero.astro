@@ -27,6 +27,22 @@ const poster = await getImage({
   quality: 80,
 })
 
+const site = Astro.site ?? "https://lasercom.es"
+const heroVideoLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: t("home.title"),
+  description: t("home.description"),
+  thumbnailUrl: new URL(poster.src, site).href,
+  contentUrl: new URL(`${videoBase}.mp4`, site).href,
+  uploadDate: "2026-11-29T18:45:40+01:00",
+  inLanguage: lang,
+  publisher: {
+    "@type": "Organization",
+    name: business.name,
+  },
+}
+
 const headlineLines =
   lang === "es"
     ? [t("home.h1.1"), `${t("home.h1.2")} ${t("home.h1.3")}`]
@@ -229,6 +245,11 @@ const specs = [
   </div>
 </section>
 
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(heroVideoLd)}
+/>
 <style>
   .hero-pointer-aura {
     background: radial-gradient(

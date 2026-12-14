@@ -88,9 +88,9 @@ export const site = {
     "home.faq.3.q": "Can I bring my own object to be engraved?",
     "home.faq.3.a":
       "Usually yes: glasses, bottles, jewellery, tools, leather goods… Tell us what it is and its material first and we'll confirm it can be engraved safely.",
-    "home.faq.4.q": "How much does laser engraving cost?",
+    "home.faq.4.q": "How much do laser cutting and engraving cost?",
     "home.faq.4.a":
-      "It depends on the material, the size, the engraving time and the number of units, so every quote is personalised. Send us your idea and we'll give you the price without obligation.",
+      "It depends on the material, the size, the cutting or engraving time and the number of units, so every quote is personalised. Send us your idea and we'll give you the price without obligation.",
     "home.faq.5.q": "Where are you and can I visit the workshop?",
     "home.faq.5.a":
       "We are at Polígono Industrial El Oliveral, calle L, nave 41, in Riba-roja de Túria (Valencia), inside a gated industrial estate. Call us before coming and we'll be waiting for you.",
@@ -101,6 +101,12 @@ export const site = {
     "home.faq.7.q": "Are there materials you do not work with?",
     "home.faq.7.a":
       "On the CO2 laser we never cut or engrave PVC, vinyl, polycarbonate, faux leathers that contain PVC or materials with unknown coatings, because they release harmful fumes or melt instead of cutting cleanly. Plastics are engraved on the fibre laser: tell us which plastic it is and we will confirm.",
+    "home.faq.8.q": "What materials do you laser cut to size in Valencia?",
+    "home.faq.8.a":
+      "We laser-cut solid wood, birch plywood and MDF, acrylic (PMMA) with polished edges, natural leather, cardboard, and sheet metal up to 4 mm. Glass and most plastics are engraved or marked rather than cut.",
+    "home.faq.9.q": "How do I order custom laser cutting in Valencia?",
+    "home.faq.9.a":
+      "Send us your vector file (DXF, SVG, AI or PDF at 1:1 scale in millimetres) or a sketch with dimensions by WhatsApp or email, along with the material and quantity. We cut single pieces as well as batches in our workshop in Riba-roja de Túria (Valencia).",
 
     "close.title": "Got an idea? Tell us about it.",
     "close.text":
@@ -469,9 +475,9 @@ export const site = {
     "home.faq.3.q": "¿Puedo llevar mi propio objeto para que lo grabéis?",
     "home.faq.3.a":
       "Normalmente sí: copas, botellas, joyas, herramientas, artículos de piel… Cuéntanos antes qué es y de qué material está hecho y te confirmamos que se puede grabar con seguridad.",
-    "home.faq.4.q": "¿Cuánto cuesta un grabado láser?",
+    "home.faq.4.q": "¿Cuánto cuesta un corte o grabado láser?",
     "home.faq.4.a":
-      "Depende del material, el tamaño, el tiempo de grabado y el número de unidades, así que cada presupuesto es personalizado. Mándanos tu idea y te damos el precio sin compromiso.",
+      "Depende del material, el tamaño, el tiempo de corte o grabado y el número de unidades, así que cada presupuesto es personalizado. Mándanos tu idea y te damos el precio sin compromiso.",
     "home.faq.5.q": "¿Dónde estáis y puedo visitar el taller?",
     "home.faq.5.a":
       "Estamos en el Polígono Industrial El Oliveral, calle L, nave 41, en Riba-roja de Túria (Valencia), dentro de un recinto cerrado. Llámanos antes de venir y te esperamos.",
@@ -482,6 +488,12 @@ export const site = {
     "home.faq.7.q": "¿Hay materiales que no trabajáis?",
     "home.faq.7.a":
       "Con el láser de CO2 no cortamos ni grabamos PVC, vinilo, policarbonato, polipieles con PVC ni materiales con recubrimientos desconocidos, porque desprenden humos nocivos o se funden en lugar de cortar limpio. Los plásticos los grabamos con el láser de fibra: cuéntanos qué plástico es y te lo confirmamos.",
+    "home.faq.8.q": "¿Qué materiales cortáis con láser a medida en Valencia?",
+    "home.faq.8.a":
+      "Cortamos con láser madera maciza, contrachapado de abedul y MDF, metacrilato (PMMA) con cantos pulidos, piel natural, cartón y chapa metálica de hasta 4 mm. El cristal y la mayoría de los plásticos los grabamos o marcamos, pero no los cortamos.",
+    "home.faq.9.q": "¿Cómo encargo un corte láser a medida en Valencia?",
+    "home.faq.9.a":
+      "Envíanos tu archivo vectorial (DXF, SVG, AI o PDF a escala 1:1 en milímetros) o un boceto con las medidas por WhatsApp o email, indicando material y cantidad. Cortamos tanto piezas sueltas como tiradas en nuestro taller de Riba-roja de Túria (Valencia).",
 
     "close.title": "¿Tienes una idea? Cuéntanosla.",
     "close.text":

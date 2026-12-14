@@ -12,6 +12,8 @@ export const guideIds = [
   "joyeria-regalos",
   "bodas-eventos",
   "maquetas",
+  "metacrilato",
+  "madera",
 ] as const
 export type GuideId = (typeof guideIds)[number]
 
@@ -66,6 +68,18 @@ export const guides: Record<
     en: "/en/guides/laser-cutting-architectural-models/",
     photo: "maqueta_escala_metacrilato_1",
     services: ["metacrilato", "madera", "personalizado", "decoracion"],
+  },
+  metacrilato: {
+    es: "/guias/corte-laser-metacrilato/",
+    en: "/en/guides/laser-cutting-acrylic/",
+    photo: "grabado_laser_metacrilato_com",
+    services: ["metacrilato", "letras", "decoracion", "personalizado"],
+  },
+  madera: {
+    es: "/guias/corte-laser-madera/",
+    en: "/en/guides/laser-cutting-wood/",
+    photo: "grbrado_laser_pieza_madera_4",
+    services: ["madera", "bodas", "decoracion", "personalizado"],
   },
 }
 

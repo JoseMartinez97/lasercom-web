@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro"
 import { getImage } from "astro:assets"
 import type { Lang } from "@/i18n/ui"
 import { useTranslations } from "@/i18n/utils"
+import { business } from "@/lib/business"
 import { films, type FilmName } from "@/lib/services"
 import { cn } from "@/lib/utils"
 
@@ -13,6 +14,11 @@ interface Props {
 const { lang, names } = Astro.props
 const t = useTranslations(lang)
 const base = import.meta.env.BASE_URL.replace(/\/$/, "")
+const site = Astro.site ?? "https://lasercom.es"
+const uploadDates: Record<FilmName, string> = {
+  "rotulo-disco": "2026-11-17T09:12:51+01:00",
+  "dibujo-chapa": "2026-11-17T09:12:51+01:00",
+}
 
 const posters = import.meta.glob<{ default: ImageMetadata }>(
   "../../assets/film/*.jpg",
@@ -31,7 +37,23 @@ const items = await Promise.all(
       format: "webp",
       quality: 72,
     })
-    return { name, shape, src: `${base}/video/${folder}/${name}`, poster }
+    const src = `${base}/video/${folder}/${name}`
+    const caption = t(`film.${name}`)
+    const videoLd = {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: caption,
+      description: `${caption}. ${t("svc.common.films.lead")}`,
+      thumbnailUrl: new URL(poster.src, site).href,
+      contentUrl: new URL(`${src}.mp4`, site).href,
+      uploadDate: uploadDates[name],
+      inLanguage: lang,
+      publisher: {
+        "@type": "Organization",
+        name: business.name,
+      },
+    }
+    return { name, shape, src, poster, videoLd }
   })
 )
 ---
@@ -87,6 +109,14 @@ const items = await Promise.all(
     ))}
   </div>
 </section>
+
+{items.map(({ videoLd }) => (
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(videoLd)}
+  />
+))}
 
 <script>
   // Play each clip only while it is on screen. With reduced motion the

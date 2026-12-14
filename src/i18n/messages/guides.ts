@@ -83,6 +83,22 @@ export const guides = {
     "guide.maquetas.lead":
       "Which materials work best for scale models, how to prepare 1:1 CAD plans in millimetres and how to avoid loose slots or fragile bridges before cutting.",
     "guide.maquetas.minutes": "5",
+    "guide.metacrilato.title":
+      "Acrylic laser cutting: finishes & guide | Lasercom",
+    "guide.metacrilato.description":
+      "Practical guide to acrylic (PMMA) laser cutting and engraving in Valencia: glossy polished edges, frosted white engraving, sheet types and 1:1 vector files.",
+    "guide.metacrilato.h1": "Acrylic laser cutting and engraving",
+    "guide.metacrilato.lead":
+      "How clear, coloured, matte and mirror acrylic turn out under the laser, how acrylic differs from glass engraving, and what to send for a quote.",
+    "guide.metacrilato.minutes": "5",
+    "guide.madera.title":
+      "Wood laser cutting: types, finishes & guide | Lasercom",
+    "guide.madera.description":
+      "Practical guide to wood laser cutting and engraving in Valencia: birch plywood, MDF and solid wood, toasted edges, painting afterwards and 1:1 vector files.",
+    "guide.madera.h1": "Wood laser cutting and engraving",
+    "guide.madera.lead":
+      "How birch plywood, MDF and solid wood react to the laser, what to expect from the toasted edge and engraving contrast, and what to send for a quote.",
+    "guide.madera.minutes": "5",
   },
   es: {
     "nav.guides": "Guías",
@@ -164,5 +180,21 @@ export const guides = {
     "guide.maquetas.lead":
       "Qué materiales funcionan mejor en una maqueta, cómo preparar planos CAD a escala 1:1 en milímetros y cómo evitar holguras o piezas frágiles antes de cortar.",
     "guide.maquetas.minutes": "5",
+    "guide.metacrilato.title":
+      "Corte láser de metacrilato: acabados y guía | Lasercom",
+    "guide.metacrilato.description":
+      "Guía de corte y grabado láser de metacrilato (PMMA) en Valencia: cantos pulidos, grabado blanco mate, tipos de plancha, usos habituales y archivos 1:1.",
+    "guide.metacrilato.h1": "Corte y grabado láser de metacrilato",
+    "guide.metacrilato.lead":
+      "Cómo quedan el metacrilato transparente, de color, mate y espejo al cortarlos con láser, qué los diferencia del cristal y qué enviar para pedir presupuesto.",
+    "guide.metacrilato.minutes": "5",
+    "guide.madera.title":
+      "Corte láser en madera: tipos, acabados y guía | Lasercom",
+    "guide.madera.description":
+      "Guía de corte y grabado láser en madera en Valencia: contrachapado de abedul, DM y madera maciza, canto tostado, pintura posterior, tiradas y archivos 1:1.",
+    "guide.madera.h1": "Corte y grabado láser en madera",
+    "guide.madera.lead":
+      "Qué diferencia al contrachapado de abedul, el DM y la madera maciza bajo el láser, cómo queda el canto tostado y qué necesitamos para presupuestar tu pieza.",
+    "guide.madera.minutes": "5",
   },
 } as const
