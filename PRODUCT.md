@@ -20,7 +20,7 @@ Success: a visitor sends a WhatsApp, calls or emails asking for a quote.
 ## Evidence on hand (true, usable)
 - Founded 2007. Works with wood (solid, plywood, MDF), acrylic, glass (engraving), leather (CO2 laser), metals (stainless steel, anodised aluminium, brass, copper, titanium, silver, gold; CO2 and fibre).
 - Work for Ron Barceló (stand of the 30th anniversary bottle, ~1.5 mm deep engraving) and Louis Vuitton (an exclusive fan for a charity auction and a run of fans), as stated on the old site.
-- Google: 4.5 out of 5 from 6 reviews (November 2026). Three reviews quoted with names as published on Google.
+- Google: 4.6 out of 5 from 7 reviews (December 2026). Three reviews quoted with names as published on Google.
 - Photos in `src/assets/work/` are the workshop's own, from the old site.
 
 ## Absent, do not fabricate

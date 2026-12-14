@@ -68,7 +68,7 @@ export const business = {
     "2027-12-08",
     "2027-12-25",
   ],
-  rating: { value: 4.5, count: 6 },
+  rating: { value: 4.6, count: 7 },
   // Towns the workshop serves, for the structured data
   areaServed: [
     "Valencia",

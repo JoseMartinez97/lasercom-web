@@ -69,8 +69,8 @@ export const site = {
     "home.process.4.d":
       "Pick it up at the workshop or tell us how you need it delivered and we'll arrange it.",
     "home.reviews.title": "What our customers say",
-    "home.reviews.summary": "4.5 out of 5 on Google",
-    "home.reviews.count": "6 reviews",
+    "home.reviews.summary": "4.6 out of 5 on Google",
+    "home.reviews.count": "7 reviews",
     "home.reviews.link": "Read the reviews on Google",
     "home.reviews.1":
       "We asked them for custom wood engravings for our wedding, as gifts for the guests, and we really liked the result.",
@@ -456,8 +456,8 @@ export const site = {
     "home.process.4.d":
       "Lo recoges en el taller o nos dices cómo lo necesitas y lo organizamos contigo.",
     "home.reviews.title": "Lo que dicen nuestros clientes",
-    "home.reviews.summary": "4,5 de 5 en Google",
-    "home.reviews.count": "6 reseñas",
+    "home.reviews.summary": "4,6 de 5 en Google",
+    "home.reviews.count": "7 reseñas",
     "home.reviews.link": "Ver las reseñas en Google",
     "home.reviews.1":
       "Les solicitamos unos grabados en madera personalizados para nuestra boda, para regalos de invitados, y nos gustó mucho el resultado.",
