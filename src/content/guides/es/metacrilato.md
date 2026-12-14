@@ -2,6 +2,8 @@
 title: Corte y grabado láser de metacrilato
 ---
 
+> **En resumen:** En Lasercom (Riba-roja de Túria, Valencia, desde 2007) cortamos y grabamos con láser de CO2 metacrilato (PMMA) transparente, de color, negro, mate y espejo, con canto pulido directo de máquina y grabado blanco mate. Trabajamos desde 1 unidad hasta tiradas completas, sin cortar policarbonato ni PVC. Puedes enviarnos un archivo vectorial (`DXF`, `SVG`, `AI` o `PDF`) a escala 1:1 en milímetros —o un boceto con medidas— por WhatsApp o correo desde [contacto](/contacto/#presupuesto) para pedir presupuesto a medida.
+
 El metacrilato (PMMA) es el plástico que mejor responde al láser de CO2. El corte es limpio y exacto y deja el canto pulido en la misma pasada, sin lijado ni repasos a mano, mientras que el grabado superficial deja una marca blanca y mate muy definida. En nuestro taller de Riba-roja de Túria (Valencia), donde trabajamos corte y grabado láser desde 2007, cortamos y grabamos metacrilato a medida desde una pieza suelta hasta tiradas completas.
 
 ## Tipos de metacrilato y cómo queda cada uno

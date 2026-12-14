@@ -2,6 +2,8 @@
 title: Laser cutting for architectural and scale models
 ---
 
+> **Quick answer:** At Lasercom (Riba-roja de Túria, Valencia, operating since 2007), we laser cut and engrave parts for architectural and scale models in birch plywood, MDF, solid wood, acrylic (PMMA), cardboard and paper. We work from 1 unit for architecture studios, students and model makers, and never cut PVC, vinyl or polycarbonate. Send vector files (`DXF`, `DWG`, `AI`, `SVG` or `PDF`) at 1:1 scale in millimetres via WhatsApp or email from [contact](/en/contact/#presupuesto) for a tailored quote.
+
 For an architectural, urban-planning, product-design or exhibition scale model, laser cutting takes your CAD drawing straight into clean, repeatable parts — pierced façades, contour layers and interlocking joints that would take hours by hand. At our workshop in Riba-roja de Túria (Valencia), operating since 2007, we cut model parts for architecture studios, students, businesses and model makers.
 
 ## Common materials for scale models

@@ -2,6 +2,8 @@
 title: Corte láser para maquetas de arquitectura y a escala
 ---
 
+> **En resumen:** En Lasercom (Riba-roja de Túria, Valencia, desde 2007) cortamos y grabamos por láser piezas para maquetas de arquitectura y a escala en contrachapado de abedul, DM (MDF), madera maciza, metacrilato (PMMA), cartón y papel. Trabajamos desde 1 unidad para estudios, estudiantes y maquetistas, sin cortar PVC, vinilo ni policarbonato. Aceptamos planos vectoriales (`DXF`, `DWG`, `AI`, `SVG` o `PDF`) a escala 1:1 en milímetros y preparamos presupuesto a medida por WhatsApp o correo desde [contacto](/contacto/#presupuesto).
+
 En una maqueta de arquitectura, urbanismo, diseño de producto o exposición, el corte láser permite pasar directamente del plano CAD a piezas limpias y repetibles, con ventanas caladas, curvas de nivel y encajes precisos que a mano llevan horas. En nuestro taller de Riba-roja de Túria (Valencia), donde trabajamos el corte y grabado láser desde 2007, cortamos piezas para estudios de arquitectura, estudiantes, empresas y maquetistas.
 
 ## Materiales habituales para maquetas

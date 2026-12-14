@@ -2,6 +2,8 @@
 title: Corte y grabado láser en madera
 ---
 
+> **En resumen:** En Lasercom (Riba-roja de Túria, Valencia, desde 2007) cortamos y grabamos con láser de CO2 contrachapado de abedul, DM (MDF) y madera maciza, con corte preciso de canto tostado y grabado permanente. Trabajamos desde 1 unidad —incluidas piezas de madera que traigas tú— hasta tiradas para bodas, decoración y empresa. Envíanos tu archivo vectorial (`DXF`, `SVG`, `AI` o `PDF`) a escala 1:1 en milímetros, o un boceto, foto o texto, por WhatsApp o correo desde [contacto](/contacto/#presupuesto) para pedir presupuesto a medida.
+
 La madera es uno de los materiales que más trabajamos en nuestro taller de Riba-roja de Túria (Valencia) desde 2007. Con el láser de CO2 cortamos siluetas, nombres, celosías y piezas a escala con precisión milimétrica y sin virutas, y grabamos textos, logotipos o fotografías que no se borran. Aquí te explicamos qué diferencia al contrachapado de abedul, el DM y la madera maciza, cómo queda el canto y qué necesitamos para presupuestar tu encargo.
 
 ## Contrachapado de abedul, DM y madera maciza

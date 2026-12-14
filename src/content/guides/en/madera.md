@@ -2,6 +2,8 @@
 title: Wood laser cutting and engraving
 ---
 
+> **Quick answer:** At Lasercom (Riba-roja de Túria, Valencia, operating since 2007), we CO2 laser cut and engrave birch plywood, MDF and solid wood, delivering clean cuts with a smooth toasted edge and permanent engraving. We work from 1 unit — including wooden items you bring in yourself — up to full runs for weddings, decor and businesses. Send a vector file (`DXF`, `SVG`, `AI` or `PDF`) at 1:1 scale in millimetres, or a sketch, photo or text, via WhatsApp or email from [contact](/en/contact/#presupuesto) for a tailored quote.
+
 Wood has been one of our core materials at our workshop in Riba-roja de Túria (Valencia) since 2007. With our CO2 laser we cut silhouettes, names, openwork patterns and scale parts with millimetre accuracy and no wood chips, and we engrave text, logos or photographs that never wear off. Here is how birch plywood, MDF and solid wood compare, what to expect from the edge finish, and what we need to quote your piece.
 
 ## Birch plywood, MDF and solid wood

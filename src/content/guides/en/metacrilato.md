@@ -2,6 +2,8 @@
 title: Acrylic laser cutting and engraving
 ---
 
+> **Quick answer:** At Lasercom (Riba-roja de Túria, Valencia, operating since 2007), we CO2 laser cut and engrave clear, coloured, black, matte and mirror acrylic (PMMA) with polished edges straight off the machine and frosted white engraving. We work from 1 unit to full batches, and never laser cut polycarbonate or PVC. Send a vector file (`DXF`, `SVG`, `AI` or `PDF`) at 1:1 scale in millimetres — or a sketch with dimensions — via WhatsApp or email from [contact](/en/contact/#presupuesto) for a tailored quote.
+
 Acrylic (PMMA) is the plastic that responds best to a CO2 laser. The cut is fast and accurate and leaves a glossy, polished edge in the same pass — with no sanding or manual polishing — while surface engraving produces a crisp matte white mark. At our workshop in Riba-roja de Túria (Valencia), operating since 2007, we laser cut and engrave acrylic to size from a single piece to full batches.
 
 ## Types of acrylic and how each turns out

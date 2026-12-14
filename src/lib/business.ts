@@ -16,9 +16,10 @@ export const business = {
   locality: "Riba-roja de Túria",
   region: "Valencia",
   country: "ES",
-  // Pin and listing of the Google Business Profile
+  // Pins and listings (Google Business Profile and Bing Places)
   geo: { latitude: 39.4755102, longitude: -0.5303971 },
   mapsUrl: "https://www.google.com/maps?cid=12242357149241341378",
+  bingMapsUrl: "https://www.bing.com/maps?ss=ypid.YNED74B8DCA896F9B",
   reviewUrl: "https://g.page/r/CcJ1_uX2luWpEBM/review",
   // As published on the Business Profile
   hours: [
