@@ -17,6 +17,47 @@ const live = analyticsOn && import.meta.env.PROD
 
 export type Consent = "granted" | "denied"
 const storageKey = "lasercom-consent"
+const utmStorageKey = "lasercom-utm"
+const utmKeys = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+] as const
+export type Attribution = Partial<Record<(typeof utmKeys)[number], string>>
+
+// Keep landing UTM parameters (e.g. from Google Business Profile) in session
+// storage so attribution survives Astro view transitions and late cookie consent
+export function captureAttribution() {
+  try {
+    const params = new URLSearchParams(location.search)
+    const found: Attribution = {}
+    for (const key of utmKeys) {
+      const value = params.get(key)?.trim()
+      if (value) found[key] = value
+    }
+    if (Object.keys(found).length > 0)
+      sessionStorage.setItem(utmStorageKey, JSON.stringify(found))
+  } catch {
+    // Private mode or restricted storage
+  }
+}
+
+export function storedAttribution(): Attribution {
+  try {
+    const raw = sessionStorage.getItem(utmStorageKey)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as Record<string, unknown>
+    const clean: Attribution = {}
+    for (const key of utmKeys)
+      if (typeof parsed[key] === "string" && parsed[key])
+        clean[key] = parsed[key]
+    return clean
+  } catch {
+    return {}
+  }
+}
 // The choice is asked again after 13 months, as the Spanish data protection
 // agency (AEPD) recommends for consent that is not renewed
 const maxAge = 13 * 30 * 24 * 60 * 60 * 1000
@@ -80,6 +121,7 @@ function bootAnalytics() {
 // Only loads gtag.js if the visitor already accepted cookies on a previous
 // visit. Never makes any request to Google before explicit consent
 export function startAnalytics() {
+  captureAttribution()
   if (!analyticsOn || started) return
   currentConsent = storedConsent() ?? "denied"
   if (currentConsent === "granted") bootAnalytics()
@@ -137,7 +179,8 @@ export function pageView() {
 
 // Events GA marks as key events (the "conversions"): see docs/migracion.md
 export function track(event: string, params: Record<string, string> = {}) {
-  if (started && currentConsent === "granted") gtag("event", event, params)
+  if (started && currentConsent === "granted")
+    gtag("event", event, { ...storedAttribution(), ...params })
 }
 
 // A tap on any phone, WhatsApp or email link anywhere on the site

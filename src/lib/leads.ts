@@ -13,6 +13,11 @@ export type Lead = {
   message: string
   lang: string
   page: string
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+  utm_content?: string
+  utm_term?: string
 }
 
 // A short reference for the request, in the message and in the sheet, to

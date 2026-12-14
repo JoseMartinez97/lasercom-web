@@ -19,6 +19,7 @@ export const business = {
   // Pin and listing of the Google Business Profile
   geo: { latitude: 39.4755102, longitude: -0.5303971 },
   mapsUrl: "https://www.google.com/maps?cid=12242357149241341378",
+  reviewUrl: "https://g.page/r/CcJ1_uX2luWpEBM/review",
   // As published on the Business Profile
   hours: [
     {
