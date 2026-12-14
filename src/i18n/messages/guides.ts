@@ -157,8 +157,7 @@ export const guides = {
     "guide.bodas-eventos.lead":
       "Desde meseros de madera con el nombre de cada invitado hasta copas de brindis esmeriladas: cómo elegir material, mandar el listado y aprobar la maqueta.",
     "guide.bodas-eventos.minutes": "5",
-    "guide.maquetas.title":
-      "Corte láser para maquetas en Valencia | Lasercom",
+    "guide.maquetas.title": "Corte láser para maquetas en Valencia | Lasercom",
     "guide.maquetas.description":
       "Guía de corte láser para maquetas de arquitectura y escala en Valencia: contrachapado, DM, metacrilato y cartón, archivos CAD 1:1 y ajuste de ranuras.",
     "guide.maquetas.h1": "Corte láser para maquetas de arquitectura y a escala",
