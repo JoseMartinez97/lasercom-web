@@ -100,7 +100,8 @@ const relatedGuideIds: GuideId[] = [
     </p>
     <div class="hero-in flex flex-col gap-3 sm:flex-row" style="--i: 4">
       <a
-        href={`${localizePath(lang, "/contacto/")}?servicio=${id}#presupuesto`}
+        href={`${localizePath(lang, "/contacto/")}#presupuesto`}
+        data-quote-service={id}
         class={buttonVariants({
           size: "cta",
         })}

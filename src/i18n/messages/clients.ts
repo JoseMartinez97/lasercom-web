@@ -627,10 +627,10 @@ export const clients = {
     "svc.personalizado.card":
       "Tu diseño, en el material que elijas: una pieza o una tirada completa.",
     "svc.personalizado.title":
-      "Corte y grabado láser personalizado en Valencia | Lasercom",
+      "Corte láser y grabado personalizado en Valencia | Lasercom",
     "svc.personalizado.description":
-      "Corte y grabado láser a medida en Valencia: tu diseño en madera, metal, metacrilato, piel o cristal, desde una pieza hasta tiradas completas.",
-    "svc.personalizado.h1": "Corte y grabado láser personalizado",
+      "Corte láser y grabado personalizado a medida en Valencia: tu diseño en madera, metal, metacrilato, piel o cristal, desde una pieza hasta tiradas completas.",
+    "svc.personalizado.h1": "Corte láser y grabado personalizado",
     "svc.personalizado.lead":
       "Tu diseño, en el material que mejor encaje. Mándanos un boceto, una foto o el archivo hecho y nos encargamos de prepararlo, cortarlo y grabarlo en el taller.",
     "svc.personalizado.intro":

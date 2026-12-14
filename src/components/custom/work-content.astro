@@ -109,7 +109,8 @@ const filters: FilterKey[] = [
           </p>
           <div class="mt-2 flex flex-wrap items-center gap-3">
             <a
-              href={`${href("/contacto/")}?servicio=${item.service}#presupuesto`}
+              href={`${href("/contacto/")}#presupuesto`}
+              data-quote-service={item.service}
               class="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
             >
               {t("work.ask.similar")}

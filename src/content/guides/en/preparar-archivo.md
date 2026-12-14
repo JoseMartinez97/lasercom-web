@@ -40,4 +40,4 @@ A screenshot pasted into Word or a PDF saved from a JPEG is still a bitmap even 
 
 Build your request in the [quote form](/en/contact/#presupuesto) and, when WhatsApp or email opens, **attach your vector file, CAD plan or photos** right there. For large files, paste a transfer link.
 
-Not sure which finish fits best? Read [laser cutting or engraving](/en/guides/laser-cutting-vs-engraving/) or [materials for laser work](/en/guides/laser-cutting-engraving-materials/).
+Not sure which finish fits best? Read [laser cutting or engraving](/en/guides/laser-cutting-vs-engraving/), [materials for laser work](/en/guides/laser-cutting-engraving-materials/) or our [wood laser cutting](/en/laser-cutting-engraving-wood/), [acrylic laser cutting](/en/laser-cutting-engraving-acrylic-glass/) and [custom laser cutting](/en/custom-laser-cutting-engraving/) pages.

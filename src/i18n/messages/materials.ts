@@ -404,10 +404,10 @@ export const materials = {
     "svc.madera.card":
       "Nombres, piezas caladas, cajas y regalos en madera maciza, contrachapado o DM.",
     "svc.madera.title":
-      "Corte y grabado láser en madera en Valencia | Lasercom",
+      "Corte láser en madera y grabado en Valencia | Lasercom",
     "svc.madera.description":
-      "Corte y grabado láser en madera maciza, contrachapado y DM en Valencia. Nombres, calados, detalles de boda, posavasos, cajas y peanas a medida.",
-    "svc.madera.h1": "Corte y grabado láser en madera",
+      "Corte láser en madera maciza, contrachapado y DM en Valencia, con grabado de precisión. Nombres, calados, detalles de boda, posavasos, cajas y peanas a medida.",
+    "svc.madera.h1": "Corte láser en madera y grabado",
     "svc.madera.lead":
       "Nombres, piezas caladas, cajas, peanas, posavasos y detalles de boda en madera maciza, contrachapado o DM: bordes limpios y un grabado tostado que no se borra.",
     "svc.madera.intro":
@@ -482,10 +482,10 @@ export const materials = {
     "svc.metacrilato.card":
       "Rótulos, placas, letras, trofeos, expositores y maquetas con cantos pulidos.",
     "svc.metacrilato.title":
-      "Corte y grabado láser de metacrilato en Valencia | Lasercom",
+      "Corte láser de metacrilato y grabado en Valencia | Lasercom",
     "svc.metacrilato.description":
-      "Corte láser de metacrilato a medida en Valencia con cantos pulidos y grabado en blanco: rótulos, letras, placas, trofeos, expositores y maquetas.",
-    "svc.metacrilato.h1": "Corte y grabado láser de metacrilato",
+      "Corte láser de metacrilato a medida en Valencia con cantos pulidos y grabado en blanco: planchas, rótulos, letras, placas, trofeos, expositores y maquetas.",
+    "svc.metacrilato.h1": "Corte láser de metacrilato y grabado",
     "svc.metacrilato.lead":
       "Rótulos, letras, placas, trofeos, expositores y maquetas. El metacrilato sale del láser cortado a medida y con los cantos brillantes, y el grabado queda blanco y mate.",
     "svc.metacrilato.intro":

@@ -8,7 +8,7 @@ Cuando alguien nos pide «algo con láser», casi siempre está pensando en una 
 
 En el corte, el rayo atraviesa el material de lado a lado siguiendo una línea continua. El resultado es una pieza suelta con la forma exacta del dibujo: un nombre recortado, un mandala, una letra corporativa, un escudo fallero o las paredes de una maqueta.
 
-- **Qué se ve:** un contorno limpio y preciso. En madera el canto queda tostado, de un marrón oscuro característico; en metacrilato el canto queda pulido y brillante sin repaso manual.
+- **Qué se ve:** un contorno limpio y preciso. En madera el canto queda tostado, de un marrón oscuro característico (ver [corte láser en madera](/impresion-corte-grabado-laser-madera/)); en metacrilato el canto queda pulido y brillante sin repaso manual (ver [corte láser de metacrilato](/corte-grabado-laser-cristal-metacrilato/)).
 - **Qué necesita:** un dibujo de líneas cerradas (**vectorial**). La máquina recorre las líneas una a una, a escala real 1:1.
 - **Tolerancia y encajes:** el haz tiene un grosor mínimo (el *ancho de corte* o *kerf*), normalmente de décimas de milímetro. En piezas sueltas no se nota, pero en maquetas o cajas con ranuras de encaje conviene ajustar los huecos al grosor real de la plancha.
 - **Para qué sirve:** siluetas, letras corpóreas, posavasos calados, plantillas, juntas técnicas, decoración y maquetas.
@@ -34,7 +34,7 @@ Si tu proyecto es técnico o de trazabilidad, mira nuestra guía de [marcado lá
 
 ## Corte y grabado en la misma pieza
 
-Muchos encargos combinan las dos técnicas en una sola pasada por la máquina: un llavero recortado con el nombre grabado, una tapa de caja grabada y cortada a medida, un mesero de boda o una placa de puerta con logotipo grabado y contorno cortado. En el archivo basta con separar por colores o capas lo que se corta de lo que se graba.
+Muchos encargos combinan las dos técnicas en una sola pasada por la máquina: un llavero recortado con el nombre grabado, una tapa de caja grabada y cortada a medida, un mesero de boda o una placa de puerta con logotipo grabado y contorno cortado. En el archivo basta con separar por colores o capas lo que se corta de lo que se graba. Si buscas una pieza a medida desde una unidad, consulta nuestro servicio de [corte láser y grabado personalizado](/corte-grabado-laser-personalizado/).
 
 ## Qué influye en el presupuesto
 

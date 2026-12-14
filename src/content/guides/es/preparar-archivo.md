@@ -40,4 +40,4 @@ Un logotipo pegado dentro de un Word o un PDF guardado desde una foto no es un v
 
 Configura tu petición en el [formulario de presupuesto](/contacto/#presupuesto) y, cuando se abra WhatsApp o tu correo, **adjunta el archivo, plano o foto** en ese mismo mensaje. Si pesa mucho, puedes enlazarlo desde cualquier servicio de envío de archivos.
 
-¿Aún dudas entre técnicas o materiales? Consulta [corte o grabado láser](/guias/corte-o-grabado-laser/) o [qué materiales se pueden trabajar](/guias/materiales-corte-grabado-laser/).
+¿Aún dudas entre técnicas o materiales? Consulta [corte o grabado láser](/guias/corte-o-grabado-laser/), [qué materiales se pueden trabajar](/guias/materiales-corte-grabado-laser/) o nuestros servicios de [corte láser en madera](/impresion-corte-grabado-laser-madera/), [corte láser de metacrilato](/corte-grabado-laser-cristal-metacrilato/) y [corte láser personalizado](/corte-grabado-laser-personalizado/).

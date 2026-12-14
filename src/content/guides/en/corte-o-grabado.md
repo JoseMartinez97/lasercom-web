@@ -8,7 +8,7 @@ When someone asks us for "something with the laser", they almost always mean one
 
 When cutting, the beam travels right through the material along a closed path. The result is a loose piece with the exact shape of your drawing: a cut-out name, a mandala, a corporate letter, a falla crest or the walls of a scale model.
 
-- **What you see:** a crisp, accurate contour. On wood the cut edge turns a warm dark toasted brown; on acrylic the edge comes out smooth and glossy without manual polishing.
+- **What you see:** a crisp, accurate contour. On wood the cut edge turns a warm dark toasted brown (see [wood laser cutting](/en/laser-cutting-engraving-wood/)); on acrylic the edge comes out smooth and glossy without manual polishing (see [acrylic laser cutting](/en/laser-cutting-engraving-acrylic-glass/)).
 - **What it needs:** a closed-line drawing (**vector**). The machine follows every contour path at 1:1 real scale.
 - **Kerf and tolerances:** the beam itself has a tiny width (kerf), usually a few tenths of a millimetre. For standalone parts it makes no practical difference, but for interlocking boxes or scale models we size slots to the measured sheet thickness.
 - **What it's for:** silhouettes, corporate lettering, openwork coasters, templates, technical gaskets, decoration and models.
@@ -34,7 +34,7 @@ If your job is technical or batch-based, read our [industrial laser marking guid
 
 ## Cutting and engraving on the same piece
 
-Many jobs combine both in a single run on the bed: a cut-out keyring with an engraved name, a box lid engraved and cut to size, a wedding place card or an office door plate with an engraved logo and cut border. In your file, simply put cut lines and engraving fills on separate layers or colours.
+Many jobs combine both in a single run on the bed: a cut-out keyring with an engraved name, a box lid engraved and cut to size, a wedding place card or an office door plate with an engraved logo and cut border. In your file, simply put cut lines and engraving fills on separate layers or colours. For one-off or bespoke pieces, see our [custom laser cutting and engraving](/en/custom-laser-cutting-engraving/) service.
 
 ## What affects the quote?
 

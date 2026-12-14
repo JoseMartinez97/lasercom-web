@@ -351,6 +351,23 @@ const structuredData: Record<string, unknown>[] = noindex
         })
       }
 
+      // Remember which service CTA the visitor clicked without putting
+      // ?servicio=... in the URL (avoids duplicate parameterised URLs in GSC)
+      document.addEventListener("click", (e) => {
+        const link = (e.target as Element | null)?.closest<HTMLElement>(
+          "[data-quote-service]"
+        )
+        if (!link?.dataset.quoteService) return
+        try {
+          sessionStorage.setItem(
+            "lasercom-quote-service",
+            link.dataset.quoteService
+          )
+        } catch {
+          // Private mode or restricted storage
+        }
+      })
+
       let cleanups: (() => void)[] = []
       let visit = 0
       const stop = () => {

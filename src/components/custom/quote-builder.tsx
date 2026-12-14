@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Check, Copy, Mail, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ui, defaultLang, type Lang, type UiKey } from "@/i18n/ui"
 import { mailHref, whatsappHref } from "@/lib/business"
-import { track } from "@/lib/analytics"
+import { storedAttribution, track } from "@/lib/analytics"
 import { leadsUrl, newRef, saveLead } from "@/lib/leads"
 import { cn } from "@/lib/utils"
 
@@ -132,11 +132,20 @@ export function QuoteBuilder({
   serviceNames?: Record<string, string>
 }) {
   const t = (key: UiKey) => ui[lang]?.[key] ?? ui[defaultLang][key]
-  // The service the visitor came from (?servicio=<id>), read after hydration:
+  // The service the visitor came from (sessionStorage handoff from service/work
+  // CTAs, with ?servicio=<id> fallback for old links), read after hydration:
   // the server renders the form without it
   const param = React.useSyncExternalStore(
     noSubscribe,
-    () => new URLSearchParams(location.search).get("servicio") ?? "",
+    () => {
+      const fromUrl = new URLSearchParams(location.search).get("servicio")
+      if (fromUrl) return fromUrl
+      try {
+        return sessionStorage.getItem("lasercom-quote-service") ?? ""
+      } catch {
+        return ""
+      }
+    },
     () => ""
   )
   const [dismissed, setDismissed] = React.useState(false)
@@ -204,6 +213,7 @@ export function QuoteBuilder({
       message,
       lang,
       page: location.pathname,
+      ...storedAttribution(),
     })
 
   const applyPreset = (preset: (typeof presets)[number]) => {
@@ -250,7 +260,14 @@ export function QuoteBuilder({
             <span className="font-semibold">{serviceNames[service]}</span>
             <button
               type="button"
-              onClick={() => setDismissed(true)}
+              onClick={() => {
+                setDismissed(true)
+                try {
+                  sessionStorage.removeItem("lasercom-quote-service")
+                } catch {
+                  // Private mode or restricted storage
+                }
+              }}
               className="ml-auto inline-flex size-11 items-center justify-center rounded-full hover:bg-background"
               aria-label={t("quote.about.remove")}
             >
