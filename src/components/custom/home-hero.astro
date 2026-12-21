@@ -58,7 +58,7 @@ const headlineLines = [t("home.h1.1"), `${t("home.h1.2")} ${t("home.h1.3")}`]
 
 const specs = [
   { label: t("home.plaque.laser"), value: t("home.plaque.laserValue") },
-  { label: t("home.plaque.cut"), value: "4 mm" },
+  { label: t("home.plaque.cut"), value: t("home.plaque.cutValue") },
   { label: t("home.plaque.since"), value: String(business.founded) },
 ]
 ---
@@ -119,7 +119,7 @@ const specs = [
       ></div>
 
       <!-- Directional dark scrims: keep crisp legibility on the left while letting the steel, laser head & sparks shine at full brilliance -->
-      <div class="absolute inset-0 bg-gradient-to-t from-[#121110] via-[#121110]/45 via-45% to-[#121110]/10 lg:via-[#121110]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#121110] via-[#121110]/60 via-50% to-[#121110]/10 lg:via-[#121110]/30"></div>
       <div class="absolute inset-0 hidden bg-gradient-to-r from-[#121110]/70 to-transparent to-60% lg:block"></div>
     </div>
 
@@ -137,7 +137,7 @@ const specs = [
     >
       <h1
         id="hero-title"
-        class="display text-[clamp(2.6rem,7.6vw,7.75rem)] leading-[1.02] font-extrabold md:leading-[0.94] text-foreground"
+        class="display text-[clamp(2.6rem,7.6vw,7.25rem)] leading-[1.02] font-extrabold md:leading-[0.94] text-foreground"
       >
         {headlineLines.map((line, i) => (
           <span class="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
@@ -148,10 +148,7 @@ const specs = [
         ))}
       </h1>
 
-      <div
-        class="hero-rise mt-6 flex flex-col gap-7 lg:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
-        style="--delay: 240ms"
-      >
+      <div class="hero-lift mt-6 flex flex-col gap-7 lg:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
         <p class="max-w-lg text-base leading-relaxed text-foreground/90 md:text-lg">
           {t("home.hero.lead")}
         </p>
@@ -250,6 +247,12 @@ const specs = [
       animation-delay: calc(80ms + var(--line, 0) * 110ms);
     }
 
+    /* The lead is the largest text on a phone (LCP): it rises with no delay
+       and never starts invisible, so it paints with the first frame */
+    .hero-lift {
+      animation: hero-lift 0.78s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
     .hero-rise {
       animation: hero-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) backwards;
       animation-delay: var(--delay, 200ms);
@@ -281,6 +284,12 @@ const specs = [
     }
     to {
       text-shadow: 0 0 0 transparent;
+    }
+  }
+
+  @keyframes hero-lift {
+    from {
+      transform: translate3d(0, 18px, 0);
     }
   }
 

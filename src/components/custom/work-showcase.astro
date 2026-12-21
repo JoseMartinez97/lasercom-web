@@ -249,7 +249,35 @@ const widths = [
     const current = ++visit
     void loadScrollKit().then((kit) => {
       // The visitor may have moved on while GSAP loaded
-      if (current === visit) stopReel = setupCinemaReel(kit)
+      if (current !== visit) return
+      stopReel = setupCinemaReel(kit)
+      // Pinning adds the reel's scroll distance above everything that follows:
+      // a visit to /#servicios would be left halfway, so it lands again
+      const reel = document.querySelector("[data-cinema-reel]")
+      const target =
+        location.hash.length > 1 &&
+        document.getElementById(decodeURIComponent(location.hash.slice(1)))
+      if (
+        reel &&
+        target &&
+        reel.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING
+      ) {
+        kit.ScrollTrigger.refresh()
+        // Titles are split and rows revealed just after, which moves things a
+        // little: land again until it settles, unless the visitor takes over
+        const user = new AbortController()
+        for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
+          window.addEventListener(type, () => user.abort(), {
+            passive: true,
+            signal: user.signal,
+          })
+        for (const ms of [0, 350, 900, 1600])
+          window.setTimeout(() => {
+            if (!user.signal.aborted && current === visit)
+              target.scrollIntoView({ behavior: "instant" })
+            if (ms === 1600) user.abort()
+          }, ms)
+      }
     })
   })
   document.addEventListener("astro:before-swap", () => {

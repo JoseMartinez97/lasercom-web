@@ -2,7 +2,7 @@
 export const home = {
   en: {
     "home.hero.lead":
-      "Metal, wood, acrylic, glass, leather and plastic. From a single piece to a full run, made in our own workshop.",
+      "We engrave your gift, your logo or your serial numbers on metal, wood, acrylic, glass, leather and plastic. From a single piece.",
     "home.materials.title": "Choose the material",
     "home.reviews.score": "4.6",
     "home.reviews.outof": "out of 5 on Google",
@@ -10,7 +10,8 @@ export const home = {
     "home.guides.all": "See all guides",
     "home.plaque.laser": "Laser",
     "home.plaque.laserValue": "Fibre · CO2",
-    "home.plaque.cut": "Metal cut",
+    "home.plaque.cut": "Metal cutting",
+    "home.plaque.cutValue": "up to 4 mm",
     "home.plaque.since": "Since",
     "home.hero.video.pause": "Pause background video",
     "home.hero.video.play": "Play background video",
@@ -23,7 +24,7 @@ export const home = {
   },
   es: {
     "home.hero.lead":
-      "Metal, madera, metacrilato, cristal, piel y plástico. De una sola pieza a una tirada completa, en nuestro propio taller.",
+      "Grabamos tu regalo, tu logotipo o tus números de serie en metal, madera, metacrilato, cristal, piel y plástico. Desde una sola pieza.",
     "home.materials.title": "Elige el material",
     "home.reviews.score": "4,6",
     "home.reviews.outof": "de 5 en Google",
@@ -32,6 +33,7 @@ export const home = {
     "home.plaque.laser": "Láser",
     "home.plaque.laserValue": "Fibra · CO2",
     "home.plaque.cut": "Corte de metal",
+    "home.plaque.cutValue": "hasta 4 mm",
     "home.plaque.since": "Desde",
     "home.hero.video.pause": "Pausar vídeo de fondo",
     "home.hero.video.play": "Reproducir vídeo de fondo",

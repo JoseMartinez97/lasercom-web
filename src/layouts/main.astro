@@ -11,8 +11,8 @@ import CookieConsent from "@/components/custom/cookie-consent.astro"
 import { business, whatsappHref } from "@/lib/business"
 import { serviceIds, services } from "@/lib/services"
 // Primary faces fetched with the HTML instead of after the CSS is parsed
-import archivoFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url"
-import jetbrainsMonoFont from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url"
+import archivoFont from "@/assets/fonts/archivo.woff2?url"
+import jetbrainsMonoFont from "@/assets/fonts/mono.woff2?url"
 
 export interface Props {
   // Pages that should stay out of search results (the 404)
@@ -191,13 +191,19 @@ const structuredData: Record<string, unknown>[] = noindex
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href={jetbrainsMonoFont}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    {
+      // The home's first screen has no mono text on phones: preloading it
+      // there would only delay the headline
+      !isHome && (
+        <link
+          rel="preload"
+          href={jetbrainsMonoFont}
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      )
+    }
     {noindex ? (
       <meta name="robots" content="noindex" />
     ) : (

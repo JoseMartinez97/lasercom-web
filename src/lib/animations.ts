@@ -580,7 +580,10 @@ export function initAnimations() {
   document.fonts.ready.then(() => {
     if (!active) return
     ScrollTrigger.refresh()
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView()
+    if (location.hash)
+      document
+        .getElementById(decodeURIComponent(location.hash.slice(1)))
+        ?.scrollIntoView({ behavior: "instant" })
   })
 
   const onRefresh = () => {

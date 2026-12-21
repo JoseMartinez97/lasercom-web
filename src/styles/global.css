@@ -1,8 +1,24 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/archivo/wdth.css";
-@import "@fontsource-variable/jetbrains-mono";
+
+/* Archivo and JetBrains Mono, cut to the characters, weights and widths the
+   site uses (scripts/subset-fonts.sh). SIL Open Font License 1.1 */
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  src: url("../assets/fonts/archivo.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../assets/fonts/mono.woff2") format("woff2");
+}
 
 @theme inline {
   --font-sans: "Archivo Variable", system-ui, sans-serif;
