@@ -5,8 +5,6 @@ import Lenis from "lenis"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
-// Under the 4rem sticky header
-const STACK_TOP = "top 64px"
 // Seconds scrubbed animations take to catch up with the scroll
 const SCRUB = 0.4
 // Plays once as it enters and stays put. Not `once: true`: a trigger that
@@ -62,69 +60,6 @@ function animateLineBlocks() {
   })
 }
 
-// Telemetry scramble decode (Psychoactive pattern): decodes monospace readouts
-// and numeric row indices from machine glyphs in lockstep with hairline rules
-const TELEMETRY_GLYPHS = "0123456789·/×+—:"
-function scrambleDecode(el: HTMLElement, duration = 0.75) {
-  const original = el.dataset.scrambleText ?? el.textContent ?? ""
-  if (!original.trim()) return
-  el.dataset.scrambleText = original
-  const chars = [...original]
-  const state = { p: 0 }
-  return gsap.to(state, {
-    p: 1,
-    duration,
-    ease: "none",
-    onUpdate: () => {
-      if (state.p >= 0.995) {
-        el.textContent = original
-        return
-      }
-      const revealCount = Math.floor(state.p * chars.length)
-      let out = ""
-      for (let i = 0; i < chars.length; i++) {
-        const ch = chars[i]
-        if (i < revealCount || ch === " " || ch === "·" || ch === "/") {
-          out += ch
-        } else {
-          const idx =
-            (i * 7 + Math.floor(state.p * 24)) % TELEMETRY_GLYPHS.length
-          out += TELEMETRY_GLYPHS[idx]
-        }
-      }
-      el.textContent = out
-    },
-    onComplete: () => {
-      el.textContent = original
-    },
-  })
-}
-
-// Telemetry decodes as it enters view: [data-scramble] tags and every
-// machine readout (.readout) whose text sits in one element, so the decode
-// never wipes markup. Skips live text (counters, opening hours) and anything
-// the visitor types into
-function animateTelemetry() {
-  const leaves = gsap.utils
-    .toArray<HTMLElement>("[data-scramble], .readout, .readout > span")
-    .filter((el, i, all) => {
-      if (all.indexOf(el) !== i || el.childElementCount > 0) return false
-      const text = el.textContent?.trim() ?? ""
-      if (text.length < 3 || text.length > 48) return false
-      return !el.closest(
-        "[aria-live], [aria-hidden='true'], [data-no-scramble], [data-open-status], .sr-only, form, header, [data-engrave-status]"
-      )
-    })
-  leaves.forEach((el) => {
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 92%",
-      toggleActions: PLAY_ONCE,
-      onEnter: () => void scrambleDecode(el, 0.7),
-    })
-  })
-}
-
 // A laser line runs down a list of steps as it scrolls past ([data-beam-
 // track] > [data-beam]): the burnt line grows behind a hot head, and each
 // step it reaches lights up ([data-lit])
@@ -156,14 +91,14 @@ function animateBeams() {
   })
 }
 
-// Rows that draw their hairline, decode their telemetry index, and raise their cells
+// Rows that draw their hairline and raise their cells
 function animateRows(track: HTMLElement) {
   gsap.utils.toArray<HTMLElement>("[data-row]", track).forEach((row) => {
     // Rows that only want the hover dimming of [data-rows] (the work index)
     // have no hairline or cells to animate
     const line = row.querySelector("[data-row-line]")
     if (!line) return
-    const tl = gsap
+    gsap
       .timeline({
         scrollTrigger: {
           trigger: row,
@@ -189,12 +124,6 @@ function animateRows(track: HTMLElement) {
         },
         0.2
       )
-    const numCell = row.querySelector<HTMLElement>(
-      ".font-mono[data-row-cell], .readout[data-row-cell]"
-    )
-    if (numCell) {
-      tl.add(() => void scrambleDecode(numCell, 0.75), 0.15)
-    }
   })
 }
 
@@ -229,25 +158,8 @@ function animateCuts() {
   })
 }
 
-// The closing panel growing to fill the screen
+// Words that light up, burnt in one after the other
 function animateTravellingType() {
-  gsap.utils.toArray<HTMLElement>("[data-close]").forEach((panel) => {
-    gsap.fromTo(
-      panel,
-      { scale: 0.9 },
-      {
-        scale: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: panel.parentElement,
-          start: "top bottom",
-          end: STACK_TOP,
-          scrub: SCRUB,
-        },
-      }
-    )
-  })
-  // The statement's words light up, burnt in one after the other
   gsap.utils.toArray<HTMLElement>("[data-burn]").forEach((el) => {
     const words = SplitText.create(el, { type: "words", aria: "none" }).words
     gsap.fromTo(
@@ -315,25 +227,6 @@ function animateCinemaFlow() {
       )
     })
   }
-
-  // Dual opposing kinetic typography marquees scrubbed directly by scroll
-  gsap.utils.toArray<HTMLElement>("[data-marquee-track]").forEach((track) => {
-    const dir = Number(track.dataset.marqueeTrack) || -1
-    gsap.fromTo(
-      track,
-      { xPercent: dir > 0 ? -14 : 4 },
-      {
-        xPercent: dir > 0 ? 4 : -14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: track.parentElement ?? track,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.1,
-        },
-      }
-    )
-  })
 }
 
 // Photos that open like a cut: a clip wipes up while the picture settles
@@ -657,7 +550,6 @@ export function initAnimations() {
     }, 280)
 
     defer(() => {
-      animateTelemetry()
       gsap.utils.toArray<HTMLElement>("[data-rows]").forEach(animateRows)
       animateBeams()
     }, 340)

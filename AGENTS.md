@@ -23,7 +23,7 @@ The website of Lasercom, a laser cutting, engraving and marking workshop in Riba
 
 ## Project structure
 - Pages: `src/pages/[...path].astro` renders every page in both languages from the table in `src/lib/pages.ts`; add a page by adding an entry there (no per-language files)
-- Services: `src/lib/services.ts` lists the 11 service pages (Spanish and English paths, photos, related services); their copy is `svc.<id>.*` in `src/i18n/messages/materials.ts` and `clients.ts`, rendered by `src/components/custom/service-content.astro`
+- Services: `src/lib/services.ts` lists the 13 service pages (Spanish and English paths, photos, related services); their copy is `svc.<id>.*` in `src/i18n/messages/materials.ts` and `clients.ts`, rendered by `src/components/custom/service-content.astro`
 - Business data (name, address, phones, hours, map): `src/lib/business.ts` only. It must match the Google Business Profile exactly
 - Real work: `src/lib/work.ts` and photos in `src/assets/work/` (alt text in `src/i18n/messages/photos.ts`)
 - Legal pages: Markdown in `src/content/legal/`, Spanish only
@@ -43,7 +43,7 @@ The website of Lasercom, a laser cutting, engraving and marking workshop in Riba
 - Astro's built-in i18n with `es` (default, at the root) and `en` (under `/en/` with English slugs)
 - All text content must be provided in **both Spanish (`es`) and English (`en`)**; the legal pages are the one Spanish-only exception
 - Translations live in `src/i18n/messages/*.ts` (one file per area, each with `en` and `es`), merged by `src/i18n/ui.ts`, with flat, dot-separated keys; English must define every Spanish key (enforced by `satisfies`)
-- Use `useTranslations(lang)` from `@/i18n/utils` in Astro components; React islands receive `lang` and look keys up in `ui`
+- Use `useTranslations(lang)` from `@/i18n/utils` in Astro components; React islands receive `lang` and only the messages they use as a prop (see `copy` in `quote-builder.tsx`): importing `ui` in an island ships the whole site's text to the browser
 
 ## Text and copy guidelines
 - Use sentence case for all text content

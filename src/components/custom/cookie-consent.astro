@@ -6,8 +6,8 @@ import { analyticsOn } from "@/lib/analytics"
 // The cookie notice for Google Analytics. Accept and decline weigh the same,
 // as the AEPD asks; nothing is stored until the visitor picks one. It stays
 // hidden once answered and reopens from the footer's "Cookie settings"
-// ([data-cookie-settings]). Above the phone action bar on phones, bottom left
-// on larger screens, clear of the WhatsApp button
+// ([data-cookie-settings]). One short strip: above the action bar on phones,
+// beside the WhatsApp button on larger screens, clear of the hero's buttons
 interface Props {
   lang: Lang
 }
@@ -23,12 +23,12 @@ const button =
     aria-labelledby={`cookie-title-${lang}`}
     transition:persist={`cookie-consent-${lang}`}
     hidden
-    class="steel fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-50 flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 text-foreground shadow-2xl shadow-black/30 md:inset-x-auto md:bottom-6 md:left-6 md:max-w-sm"
+    class="fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 rounded-2xl border border-border bg-popover p-3 text-popover-foreground shadow-2xl shadow-black/30 md:inset-x-auto md:right-24 md:bottom-6 md:max-w-xl md:flex-row md:items-center md:gap-5 md:p-4"
   >
-    <p id={`cookie-title-${lang}`} class="readout text-muted-foreground">
+    <p id={`cookie-title-${lang}`} class="sr-only">
       {t("cookies.title")}
     </p>
-    <p class="text-sm leading-relaxed text-foreground/80">
+    <p class="text-xs leading-relaxed text-foreground/80 md:text-sm">
       {t("cookies.text")}{" "}
       <a
         href="/politica-de-cookies/"
@@ -38,7 +38,7 @@ const button =
         {t("cookies.more")}
       </a>
     </p>
-    <div class="flex gap-3">
+    <div class="flex shrink-0 gap-2">
       <button type="button" data-consent="denied" class={button}>
         {t("cookies.decline")}
       </button>

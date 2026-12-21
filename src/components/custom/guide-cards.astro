@@ -3,14 +3,22 @@ import type { Lang } from "@/i18n/ui"
 import { useTranslations } from "@/i18n/utils"
 import WorkPhoto from "@/components/custom/work-photo.astro"
 import { guides, guideIds, type GuideId } from "@/lib/guides"
+import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
 
 interface Props {
   lang: Lang
   ids?: readonly GuideId[]
   headingLevel?: "h2" | "h3"
+  // Phones: a short row with a thumbnail instead of a full card
+  compact?: boolean
 }
-const { lang, ids = guideIds, headingLevel: Heading = "h3" } = Astro.props
+const {
+  lang,
+  ids = guideIds,
+  headingLevel: Heading = "h3",
+  compact = false,
+} = Astro.props
 const t = useTranslations(lang)
 ---
 
@@ -19,28 +27,59 @@ const t = useTranslations(lang)
     <li>
       <a
         href={lang === "en" ? guides[id].en : guides[id].es}
-        class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/25"
+        class={cn(
+          "group flex h-full overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/25",
+          compact ? "flex-row md:flex-col" : "flex-col"
+        )}
       >
-        <span class="relative block aspect-[16/10] overflow-hidden border-b border-border/60 bg-paper">
+        <span
+          class={cn(
+            "relative block shrink-0 overflow-hidden border-border/60 bg-paper",
+            compact
+              ? "w-28 border-r md:aspect-[16/10] md:w-auto md:border-r-0 md:border-b"
+              : "aspect-[16/10] border-b"
+          )}
+        >
           <WorkPhoto
             lang={lang}
             name={guides[id].photo}
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes={`(min-width: 768px) 33vw, ${compact ? "112px" : "100vw"}`}
+            pad={compact ? "compact" : "default"}
             class="absolute inset-0 size-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </span>
-        <span class="flex flex-1 flex-col gap-3 p-6">
-          <span class="readout text-muted-foreground">
+        <span
+          class={cn(
+            "flex flex-1 flex-col gap-3",
+            compact ? "justify-center p-4 md:justify-start md:p-6" : "p-6"
+          )}
+        >
+          <span
+            class={cn(
+              "readout text-muted-foreground",
+              compact && "hidden md:block"
+            )}
+          >
             {t("guides.label")} · {t(`guide.${id}.minutes`)}{" "}
             {t("guides.minutes")}
           </span>
           <Heading class="text-lg leading-snug font-semibold tracking-tight text-foreground transition-colors group-hover:text-laser-ink md:text-xl">
             {t(`guide.${id}.h1`)}
           </Heading>
-          <span class="text-sm leading-relaxed text-muted-foreground">
+          <span
+            class={cn(
+              "text-sm leading-relaxed text-muted-foreground",
+              compact && "hidden md:block"
+            )}
+          >
             {t(`guide.${id}.lead`)}
           </span>
-          <span class="mt-auto inline-flex items-center gap-2 pt-3 text-sm font-medium text-foreground">
+          <span
+            class={cn(
+              "mt-auto items-center gap-2 pt-3 text-sm font-medium text-foreground",
+              compact ? "hidden md:inline-flex" : "inline-flex"
+            )}
+          >
             {t("guides.read")}
             <ArrowRight
               className="size-4 text-laser-ink transition-transform group-hover:translate-x-1"

@@ -3,17 +3,15 @@ import { FaqAccordion } from "@/components/custom/faq-accordion"
 
 interface Props {
   id?: string
-  homeSection?: string
   title: string
   faqs: { q: string; a: string }[]
 }
-const { id, homeSection, title, faqs } = Astro.props
+const { id, title, faqs } = Astro.props
 ---
 
 <!-- Answers are always in the HTML (forceMount), so they stay indexable -->
 <section
   id={id}
-  data-home-section={homeSection}
   class="scroll-mt-28 border-t border-border px-5 py-16 md:px-8 md:py-24"
 >
   <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">

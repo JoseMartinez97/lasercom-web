@@ -1,7 +1,7 @@
 import * as React from "react"
 import { ArrowDown, ArrowUpRight, Check, Copy, Mail, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ui, defaultLang, type Lang, type UiKey } from "@/i18n/ui"
+import type { Lang, UiKey } from "@/i18n/ui"
 import { mailHref, whatsappHref } from "@/lib/business"
 import { storedAttribution, track } from "@/lib/analytics"
 import { leadsUrl, newRef, saveLead } from "@/lib/leads"
@@ -124,14 +124,18 @@ function Choice({
 }
 
 export function QuoteBuilder({
-  lang = defaultLang,
+  lang,
+  copy,
   serviceNames = {},
 }: {
-  lang?: Lang
+  lang: Lang
+  // The form's own messages (quote.*), picked by the page: importing `ui` here
+  // would ship the whole site's text, in both languages, to the browser
+  copy: Record<string, string>
   // Service id to its name, for ?servicio=<id>
   serviceNames?: Record<string, string>
 }) {
-  const t = (key: UiKey) => ui[lang]?.[key] ?? ui[defaultLang][key]
+  const t = (key: UiKey) => copy[key] ?? key
   // The service the visitor came from (sessionStorage handoff from service/work
   // CTAs, with ?servicio=<id> fallback for old links), read after hydration:
   // the server renders the form without it

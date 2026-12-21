@@ -1,5 +1,5 @@
 ---
-import type { Lang } from "@/i18n/ui"
+import { ui, type Lang } from "@/i18n/ui"
 import { useTranslations } from "@/i18n/utils"
 import { Image } from "astro:assets"
 import OpenStatus from "@/components/custom/open-status.astro"
@@ -23,6 +23,9 @@ const { lang } = Astro.props
 const t = useTranslations(lang)
 const serviceNames = Object.fromEntries(
   serviceIds.map((id) => [id, t(`svc.${id}.name`)])
+)
+const quoteCopy = Object.fromEntries(
+  Object.entries(ui[lang]).filter(([key]) => key.startsWith("quote."))
 )
 const direct = [
   {
@@ -94,7 +97,12 @@ const direct = [
     style="--i: 2"
   >
     <!-- Hydrates as soon as the configurator enters the viewport so preset clicks are responsive -->
-    <QuoteBuilder client:visible lang={lang} serviceNames={serviceNames} />
+    <QuoteBuilder
+      client:visible
+      lang={lang}
+      copy={quoteCopy}
+      serviceNames={serviceNames}
+    />
   </div>
 </section>
 

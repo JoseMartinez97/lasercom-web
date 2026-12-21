@@ -19,13 +19,10 @@
 
 ## Hero & Signature Moments
 
-- **Sticky home section index** (`home-section-nav.astro`): sits directly below the header (`top-16`), showing a live numbered section indicator (`01 / 08`), clickable jump pills for all 8 home sections, and a continuous laser scroll-progress rail so visitors always know which section and part of the landing page they are in.
-- **Workshop hero** (`home-hero.astro`): full-bleed macro laser-engraving footage (`laser-hero`) over an instant high-priority WebP poster, framed with directional dark scrims so the brushed steel, laser head, and warm amber sparks shine at full brilliance while the warm-stone page glides cleanly over it on scroll. Zero WebGL or scroll hijacking; pauses off-screen via `IntersectionObserver` and stays static under `prefers-reduced-motion` or blocked autoplay.
-- **Home in calm movements** (`home-content.astro`):
-  1. Workshop hero (`#materiales`)
-  2. Real work filmstrip (`#trabajos`, `work-showcase.astro`): pinned horizontal reel on desktop, swipe rail on phones
-  3. Two audiences (`#servicios`: `01 / Empresas e industria`, `02 / Particulares`)
-  4. 4-step process (`#proceso`)
-  5. Verified Google reviews & Riba-roja workshop strip (`#opiniones`)
-  6. Guides (`#guias`), FAQ (`#preguntas`) & closing stage (`#contacto`, `close-section.astro`)
+- **Grounds**: the home alternates three. *Night* (`.night`, hero, work reel, visit band, footer) lets pieces and beam carry the light; *stone* (the default) is for choosing and reading; *beam* (`.beam`) floods the closing panel, once per page. Sections on night or beam carry `data-ground="night"` and the header (`header.astro`) follows the ground it is over.
+- **Hero** (`home-hero.astro`): full screen under a clear header. Headline low and large, beam working above it. Phones get their own tall crop of the poster and no autoplay.
+- **Work reel** (`work-showcase.astro`): big frames of different widths straight on the ground, no cards; pinned and moved by the scroll on desktop, swipe rail on phones.
+- **Materials** (`materials-index.astro`), the signature object: six oversized links; pointing at one cuts its piece into the stage behind a laser line. Rows with their own photo on phones.
+- **Then**: two audiences with a real photo each, four steps in one view, the Google score in large type, the workshop (`visitPhoto` in `home-content.astro` waits for a photo by the owner), three guides, FAQ, closing panel.
+- **No decoding text**: readouts never scramble. Titles of inner pages are readable from the first frame; the beam only passes over them.
 - **Mobile-first ergonomics**: clean satin-silver bottom action bar (`action-bar.astro`), refined full-height slide drawer (`header.astro`), native scrolling on touch screens, and matching silver `#e1e5ea` browser `theme-color`.

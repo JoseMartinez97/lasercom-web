@@ -3,7 +3,6 @@ import { getImage } from "astro:assets"
 import type { Lang } from "@/i18n/ui"
 import { localizePath, useTranslations } from "@/i18n/utils"
 import { buttonVariants } from "@/components/ui/button"
-import LaserReticle from "@/components/custom/laser-reticle.astro"
 import OpenStatus from "@/components/custom/open-status.astro"
 import { business } from "@/lib/business"
 import { cn } from "@/lib/utils"
@@ -27,6 +26,18 @@ const poster = await getImage({
   quality: 80,
 })
 
+// Phones get the same frame cut to a tall crop around the beam: a third of the
+// bytes, and sharper than a wide frame scaled up to fill the height
+const posterTall = await getImage({
+  src: heroPosterSource,
+  width: 810,
+  height: 1080,
+  fit: "cover",
+  position: "right",
+  format: "webp",
+  quality: 72,
+})
+
 const site = Astro.site ?? "https://lasercom.es"
 const heroVideoLd = {
   "@context": "https://schema.org",
@@ -43,10 +54,7 @@ const heroVideoLd = {
   },
 }
 
-const headlineLines =
-  lang === "es"
-    ? [t("home.h1.1"), `${t("home.h1.2")} ${t("home.h1.3")}`]
-    : [t("home.h1.1"), t("home.h1.2"), t("home.h1.3")]
+const headlineLines = [t("home.h1.1"), `${t("home.h1.2")} ${t("home.h1.3")}`]
 
 const specs = [
   { label: t("home.plaque.laser"), value: t("home.plaque.laserValue") },
@@ -56,11 +64,10 @@ const specs = [
 ---
 
 <section
-  id="materiales"
   data-home-hero
-  data-home-section="materiales"
+  data-ground="night"
   aria-labelledby="hero-title"
-  class="relative flex min-h-[calc(100svh-6.75rem)] w-full scroll-mt-28 flex-col overflow-hidden bg-[#121110] text-[#F5F3EF] lg:sticky lg:top-[6.75rem] lg:z-0 lg:h-[calc(100svh-6.75rem)] lg:min-h-[600px]"
+  class="night relative -mt-[calc(4rem+1px)] flex min-h-svh w-full flex-col overflow-hidden lg:sticky lg:top-0 lg:z-0 lg:h-svh lg:min-h-[640px]"
 >
   <div
     data-hero-shell
@@ -75,23 +82,29 @@ const specs = [
         data-hero-media
         class="hero-media-settle absolute -inset-4 will-change-transform"
       >
-        <img
-          src={poster.src}
-          width={poster.attributes.width}
-          height={poster.attributes.height}
-          alt=""
-          loading="eager"
-          decoding="sync"
-          fetchpriority="high"
-          class="size-full object-cover object-[74%_45%] md:object-center"
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset={posterTall.src}
+            type="image/webp"
+          />
+          <img
+            src={poster.src}
+            width={poster.attributes.width}
+            height={poster.attributes.height}
+            alt=""
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+            class="size-full object-cover object-center"
+          />
+        </picture>
         <video
           data-hero-video
           muted
           loop
           playsinline
           preload="none"
-          poster={poster.src}
           class="absolute inset-0 size-full object-cover object-[74%_45%] opacity-0 transition-opacity duration-700 md:object-center"
         >
           <source src={`${videoBase}.webm`} type="video/webm" />
@@ -106,8 +119,8 @@ const specs = [
       ></div>
 
       <!-- Directional dark scrims: keep crisp legibility on the left while letting the steel, laser head & sparks shine at full brilliance -->
-      <div class="absolute inset-0 bg-gradient-to-b from-[#121110]/72 via-[#121110]/36 to-[#121110]/84 lg:bg-gradient-to-r lg:from-[#121110]/84 lg:via-[#121110]/40 lg:to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#121110]/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#121110] via-[#121110]/45 via-45% to-[#121110]/10 lg:via-[#121110]/30"></div>
+      <div class="absolute inset-0 hidden bg-gradient-to-r from-[#121110]/70 to-transparent to-60% lg:block"></div>
     </div>
 
     <!-- Compositor-safe veil that softens the hero as the warm stone stage glides over it -->
@@ -117,114 +130,78 @@ const specs = [
       class="pointer-events-none absolute inset-0 z-20 bg-[#121110] opacity-0"
     ></div>
 
-    <!-- Foreground editorial stage -->
+    <!-- Foreground: the headline sits low and large, the beam works above it -->
     <div
       data-hero-content
-      class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pt-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] will-change-transform md:px-8 md:py-8 lg:px-12 lg:py-10"
+      class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pt-24 pb-[calc(5.25rem+env(safe-area-inset-bottom))] will-change-transform md:px-8 md:pb-8 lg:px-12"
     >
-      <!-- Top quiet telemetry bar with laser calibration sweep -->
-      <div class="flex flex-col gap-3">
-        <div class="hero-fade flex items-center justify-between gap-4">
-          <div class="flex items-center gap-2.5">
-            <LaserReticle class="size-5 shrink-0 [--foreground:#F5F3EF]" />
-            <span class="readout text-[#F5F3EF]/80">{t("home.readout")}</span>
-          </div>
-          <div class="hidden sm:block">
-            <OpenStatus lang={lang} class="text-xs text-[#F5F3EF]/85" />
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="relative h-px w-full overflow-hidden bg-white/15"
-        >
-          <span class="hero-rule-fill absolute inset-0 origin-left bg-white/15"></span>
-          <span class="hero-beam-sweep absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-transparent via-laser to-(--beam-spark) shadow-[0_0_16px_2px_var(--laser)]"></span>
-          <span class="hero-accent-settle absolute inset-y-0 left-0 w-16 origin-left bg-laser shadow-[0_0_12px_1px_var(--laser)]"></span>
-        </div>
-      </div>
-
-      <!-- Main headline, lead & CTAs -->
-      <div class="my-auto py-10 md:py-12 lg:max-w-2xl">
-        <h1
-          id="hero-title"
-          class="display max-w-[16ch] text-[clamp(2.35rem,5.8vw,5.15rem)] leading-[0.98] font-extrabold text-[#F5F3EF] drop-shadow-[0_12px_36px_rgba(0,0,0,0.55)]"
-        >
-          {headlineLines.map((line, i) => (
-            <span class="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-              <span class="hero-line block" style={`--line: ${i}`}>
-                {line}
-              </span>
+      <h1
+        id="hero-title"
+        class="display text-[clamp(2.6rem,7.6vw,7.75rem)] leading-[1.02] font-extrabold md:leading-[0.94] text-foreground"
+      >
+        {headlineLines.map((line, i) => (
+          <span class="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+            <span class="hero-line block" style={`--line: ${i}`}>
+              {line}
             </span>
-          ))}
-        </h1>
+          </span>
+        ))}
+      </h1>
 
-        <p
-          class="hero-rise mt-5 max-w-xl text-base leading-relaxed text-[#F5F3EF]/85 md:mt-6 md:text-lg"
-          style="--delay: 240ms"
-        >
-          {t("home.lead")}
+      <div
+        class="hero-rise mt-6 flex flex-col gap-7 lg:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-12"
+        style="--delay: 240ms"
+      >
+        <p class="max-w-lg text-base leading-relaxed text-foreground/90 md:text-lg">
+          {t("home.hero.lead")}
         </p>
-
-        <div
-          class="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-10"
-          style="--delay: 340ms"
-        >
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
           <a
             href={`${href("/contacto/")}#presupuesto`}
             data-magnetic
-            class={cn(
-              buttonVariants({ size: "cta" }),
-              "hero-cta-sheen relative overflow-hidden bg-[#F5F3EF] text-[#1A1816] shadow-[0_0_32px_rgba(245,243,239,0.18)] hover:bg-white"
-            )}
+            class={cn(buttonVariants({ size: "cta" }), "h-14 px-8 text-base")}
           >
-            <span class="relative z-10 inline-flex items-center gap-2">
-              {t("nav.quote")}
-              <ArrowRight className="size-4" aria-hidden />
-            </span>
+            {t("nav.quote")}
+            <ArrowRight className="size-4" aria-hidden />
           </a>
           <a
             href="#trabajos"
             class={cn(
               buttonVariants({ variant: "outline", size: "cta" }),
-              "border-white/25 bg-[#121110]/55 text-[#F5F3EF] backdrop-blur-md hover:border-white/45 hover:bg-[#121110]/80 hover:text-white"
+              "hidden h-14 border-white/30 bg-[#121110]/40 px-8 text-base text-foreground backdrop-blur-md hover:border-white/60 hover:bg-[#121110]/70 hover:text-white sm:inline-flex"
             )}
           >
             {t("home.work.all")}
-            <ArrowRight className="size-4 text-laser" aria-hidden />
           </a>
         </div>
       </div>
 
-      <!-- Bottom architectural spec strip -->
+      <!-- Bottom strip: the specs and whether the workshop is open now -->
       <div
-        class="hero-rise relative flex flex-wrap items-end justify-between gap-6 pt-5"
-        style="--delay: 440ms"
+        class="hero-rise relative mt-11 flex items-center justify-between gap-x-6 pt-5 sm:mt-8 lg:mt-10"
+        style="--delay: 340ms"
       >
         <span
           aria-hidden="true"
-          class="hero-bottom-rule absolute inset-x-0 top-0 h-px origin-left bg-white/15"
+          class="hero-bottom-rule absolute inset-x-0 top-0 h-px origin-left bg-white/20"
         ></span>
 
-        <dl class="grid grid-cols-3 gap-x-4 gap-y-2 sm:flex sm:items-center sm:gap-10">
-          {specs.map((spec) => (
-            <div class="flex flex-col gap-1">
-              <dt class="readout text-[#F5F3EF]/65">{spec.label}</dt>
-              <dd class="font-mono text-sm font-semibold tracking-wide text-[#F5F3EF] sm:text-base">
-                {spec.value}
-              </dd>
+        <dl class="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:gap-x-8 lg:gap-x-12">
+          {specs.map((spec, i) => (
+            <div
+              class={cn(
+                "items-baseline gap-2",
+                i < 2 ? "flex" : "hidden sm:flex"
+              )}
+            >
+              <dt class="text-muted-foreground">{spec.label}</dt>
+              <dd class="font-semibold text-foreground">{spec.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div class="flex items-center gap-4">
-          <!-- Quiet vertical scroll cue (desktop only) -->
-          <span
-            aria-hidden="true"
-            class="hero-scroll-cue hidden h-7 w-px overflow-hidden bg-white/20 lg:block"
-          >
-            <span class="hero-scroll-pulse block h-3 w-full bg-laser"></span>
-          </span>
-
+        <div class="flex items-center gap-5 md:pr-20">
+          <OpenStatus lang={lang} class="hidden text-foreground/90 sm:flex" />
           <button
             type="button"
             data-hero-video-toggle
@@ -259,27 +236,6 @@ const specs = [
     );
   }
 
-  /* Specular metallic sheen on primary CTA hover */
-  .hero-cta-sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      oklch(0.68 0.2 38 / 0.28) 50%,
-      transparent 65%
-    );
-    transform: translateX(-115%);
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: none;
-  }
-
-  .hero-cta-sheen:hover::after,
-  .hero-cta-sheen:focus-visible::after {
-    transform: translateX(115%);
-  }
-
   /* Entrance choreography: pure CSS from first paint (never blocks LCP,
      never traps elements at opacity 0 if JS is slow or disabled) */
   @media (prefers-reduced-motion: no-preference) {
@@ -299,37 +255,9 @@ const specs = [
       animation-delay: var(--delay, 200ms);
     }
 
-    .hero-fade {
-      animation: hero-fade 0.6s ease-out backwards;
-    }
-
-    .hero-rule-fill {
-      animation: hero-rule-draw 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-
-    .hero-beam-sweep {
-      animation: hero-beam-sweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .hero-accent-settle {
-      animation: hero-rule-draw 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.35s
-        backwards;
-    }
-
     .hero-bottom-rule {
       animation: hero-rule-draw 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s
         backwards;
-    }
-
-    .hero-scroll-pulse {
-      animation: hero-scroll-pulse 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-beam-sweep,
-    .hero-scroll-cue {
-      display: none;
     }
   }
 
@@ -363,49 +291,9 @@ const specs = [
     }
   }
 
-  @keyframes hero-fade {
-    from {
-      opacity: 0.001;
-    }
-  }
-
   @keyframes hero-rule-draw {
     from {
       transform: scaleX(0);
-    }
-  }
-
-  @keyframes hero-beam-sweep {
-    0% {
-      transform: translate3d(-100%, 0, 0);
-      opacity: 0;
-    }
-    15% {
-      opacity: 1;
-    }
-    82% {
-      opacity: 1;
-    }
-    100% {
-      transform: translate3d(115vw, 0, 0);
-      opacity: 0;
-    }
-  }
-
-  @keyframes hero-scroll-pulse {
-    0% {
-      transform: translateY(-110%);
-      opacity: 0;
-    }
-    25% {
-      opacity: 1;
-    }
-    75% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(240%);
-      opacity: 0;
     }
   }
 </style>
@@ -585,7 +473,7 @@ const specs = [
         scrollTrigger: {
           trigger: nextStage,
           start: "top bottom",
-          end: "top 108px",
+          end: "top top",
           scrub: true,
         },
       })
@@ -597,7 +485,7 @@ const specs = [
           scrollTrigger: {
             trigger: nextStage,
             start: "top bottom",
-            end: "top 108px",
+            end: "top top",
             scrub: true,
           },
         })
@@ -609,7 +497,7 @@ const specs = [
         scrollTrigger: {
           trigger: nextStage,
           start: "top bottom",
-          end: "top 108px",
+          end: "top top",
           scrub: true,
         },
       })

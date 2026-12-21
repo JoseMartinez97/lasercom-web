@@ -15,9 +15,9 @@ const href = (es: string) => localizePath(lang, es)
 const year = new Date().getFullYear()
 ---
 
-<footer class="steel border-t border-border">
+<footer data-ground="night" class="night">
   <!-- lg:pr-24 keeps the address clear of the floating WhatsApp button -->
-  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 lg:grid-cols-12 lg:pr-24">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-12 lg:pr-24">
     <div class="flex flex-col gap-4 lg:col-span-4">
       <a href={href("/")} aria-label={t("nav.home")} class="w-fit">
         <Logo className="[&_svg:first-child]:h-7 [&_svg:last-child]:h-[0.9rem]" />
@@ -31,7 +31,7 @@ const year = new Date().getFullYear()
       <p id="footer-services" class="readout mb-4 text-muted-foreground">
         {t("footer.services")}
       </p>
-      <ul class="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+      <ul class="grid grid-cols-2 gap-x-6 text-sm md:gap-y-1.5">
         {serviceIds.map((id) => (
           <li>
             <a
@@ -45,7 +45,7 @@ const year = new Date().getFullYear()
       </ul>
     </nav>
 
-    <div class="flex flex-col gap-8 sm:flex-row lg:col-span-4 lg:justify-end lg:gap-12">
+    <div class="grid grid-cols-[2fr_3fr] gap-6 sm:flex sm:flex-row sm:gap-8 lg:col-span-4 lg:justify-end lg:gap-12">
       <nav aria-labelledby="footer-company">
         <p id="footer-company" class="readout mb-4 text-muted-foreground">
           {t("footer.company")}

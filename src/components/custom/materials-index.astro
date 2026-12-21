@@ -1,0 +1,226 @@
+---
+import type { Lang } from "@/i18n/ui"
+import { useTranslations } from "@/i18n/utils"
+import WorkPhoto from "@/components/custom/work-photo.astro"
+import { services, type ServiceId } from "@/lib/services"
+import { ArrowUpRight } from "lucide-react"
+
+// The six materials as oversized links to their pages. With a mouse, pointing
+// at one (or tabbing to it) cuts its piece into the stage beside the list; on
+// phones every row carries its own photo, so nothing depends on hover
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const materials: { id: ServiceId; photo: string }[] = [
+  { id: "metal", photo: "ktf_5" },
+  { id: "madera", photo: "skate_1" },
+  { id: "metacrilato", photo: "pawnees_1" },
+  { id: "cristal", photo: "corte_laser_metacrilato_cristal_online_1" },
+  { id: "piel", photo: "cortar_grabar_piel_laser_1" },
+  { id: "plastico", photo: "portatiles_1" },
+]
+---
+
+<section
+  id="materiales"
+  data-materials
+  aria-labelledby="materials-title"
+  class="scroll-mt-16 px-5 py-16 md:px-8 md:py-24 lg:px-12 lg:py-32"
+>
+  <div class="mx-auto max-w-7xl">
+    <div class="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <h2
+        id="materials-title"
+        data-title-chars
+        class="display text-[clamp(2.1rem,4.4vw,4rem)] text-foreground lg:col-span-6"
+      >
+        {t("home.materials.title")}
+      </h2>
+      <p class="max-w-xl leading-relaxed text-muted-foreground lg:col-span-6">
+        {t("home.lead")}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+      <ul class="flex flex-col lg:col-span-7">
+        {materials.map(({ id, photo }, i) => (
+          <li class="border-t border-border last:border-b">
+            <a
+              href={lang === "en" ? services[id].en : services[id].es}
+              data-material={String(i)}
+              data-active={i === 0 ? "" : undefined}
+              class="material-link group flex items-center gap-4 py-4 lg:py-5"
+            >
+              <span class="relative block size-20 shrink-0 overflow-hidden rounded-xl bg-paper lg:hidden">
+                <WorkPhoto
+                  lang={lang}
+                  name={photo}
+                  sizes="80px"
+                  class="absolute inset-0 size-full"
+                />
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span class="material-name display text-[clamp(1.45rem,4.5vw,4rem)] leading-none">
+                  {t(`svc.${id}.name`)}
+                </span>
+                <span class="text-sm leading-snug text-muted-foreground lg:hidden">
+                  {t(`svc.${id}.card`)}
+                </span>
+              </span>
+              <ArrowUpRight
+                className="material-arrow size-5 shrink-0 lg:size-8"
+                aria-hidden
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div
+        aria-hidden="true"
+        class="relative hidden min-h-[34rem] lg:col-span-5 lg:block"
+      >
+        <div class="sticky top-24 h-[min(38rem,calc(100svh-8rem))] overflow-hidden rounded-3xl bg-paper">
+          {materials.map(({ id, photo }, i) => (
+            <figure
+              data-material-photo={String(i)}
+              data-active={i === 0 ? "" : undefined}
+              class="material-photo absolute inset-0"
+            >
+              <WorkPhoto
+                lang={lang}
+                name={photo}
+                sizes="(min-width: 1024px) 38vw, 1px"
+                class="size-full"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-7 pt-20 pb-7 text-base leading-snug text-white">
+                {t(`svc.${id}.card`)}
+              </figcaption>
+            </figure>
+          ))}
+          <span data-material-beam class="material-beam"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .material-arrow {
+    color: var(--laser-ink);
+  }
+  @media (min-width: 1024px) {
+    .material-name {
+      color: color-mix(in oklab, var(--foreground) 62%, var(--background));
+      transition:
+        color 0.25s ease-out,
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .material-arrow {
+      opacity: 0;
+      transform: translate(-0.75rem, 0.75rem);
+      transition:
+        opacity 0.25s ease-out,
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .material-link[data-active] .material-name {
+      color: var(--foreground);
+      transform: translateX(1rem);
+    }
+    .material-link[data-active] .material-arrow {
+      opacity: 1;
+      transform: none;
+    }
+    /* The chosen piece is cut in from the top; the one before stays
+       underneath until the cut is through */
+    .material-photo {
+      z-index: 0;
+      visibility: hidden;
+      transition: visibility 0s 0.6s;
+    }
+    .material-photo[data-active] {
+      z-index: 1;
+      visibility: visible;
+      transition: none;
+    }
+    .material-beam {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      z-index: 2;
+      height: 2px;
+      background: var(--laser);
+      box-shadow: 0 0 18px 3px var(--laser);
+      opacity: 0;
+    }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .material-photo[data-cut-in] {
+      animation: material-cut 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .material-beam[data-run] {
+      animation: material-beam 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+  }
+  @keyframes material-cut {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes material-beam {
+    from {
+      top: 0;
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    to {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const setupMaterials = () => {
+    const root = document.querySelector<HTMLElement>("[data-materials]")
+    if (!root) return
+    const links = [...root.querySelectorAll<HTMLElement>("[data-material]")]
+    const photos = [
+      ...root.querySelectorAll<HTMLElement>("[data-material-photo]"),
+    ]
+    const beam = root.querySelector<HTMLElement>("[data-material-beam]")
+    let current = 0
+
+    const show = (i: number) => {
+      if (i === current) return
+      current = i
+      links.forEach((el, n) => el.toggleAttribute("data-active", n === i))
+      photos.forEach((el, n) => {
+        el.toggleAttribute("data-active", n === i)
+        el.removeAttribute("data-cut-in")
+      })
+      beam?.removeAttribute("data-run")
+      // Restarts the CSS animations when the visitor moves on mid-cut
+      void root.offsetWidth
+      photos[i]?.setAttribute("data-cut-in", "")
+      beam?.setAttribute("data-run", "")
+    }
+
+    // The section is replaced on every page swap, and its listeners with it
+    links.forEach((el, i) => {
+      el.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") show(i)
+      })
+      el.addEventListener("focus", () => show(i))
+    })
+  }
+  document.addEventListener("astro:page-load", setupMaterials)
+</script>

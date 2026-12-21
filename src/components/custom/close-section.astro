@@ -19,42 +19,18 @@ const message = Astro.props.message ?? t("wa.default")
 
 <section
   id="contacto"
-  data-home-section="contacto"
-  class="scroll-mt-28 px-5 py-16 md:px-8 md:py-24"
+  data-ground="night"
+  class="beam relative scroll-mt-16 overflow-hidden px-5 py-20 md:px-8 md:py-28 lg:px-12 lg:py-36"
 >
-  <div
-    data-close
-    class="steel-rings relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-border bg-card px-6 py-12 md:px-12 md:py-16 lg:px-16 lg:py-20"
-  >
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1000 120"
-      preserveAspectRatio="none"
-      class="pointer-events-none absolute inset-x-0 top-0 h-20 w-full text-laser/65"
-    >
-      <path
-        data-cut
-        d="M0 24 H340 L372 56 H1000"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        vector-effect="non-scaling-stroke"
-      ></path>
-    </svg>
-    <div class="flex flex-col gap-8">
-      <p class="readout text-muted-foreground">
-        {business.locality} · {business.region} · {business.founded}
-      </p>
+  <div class="mx-auto max-w-7xl">
+    <div class="flex flex-col gap-7">
       <h2
         data-title-chars
-        class="display max-w-[16ch] text-[clamp(1.95rem,6vw,5.25rem)] text-foreground"
+        class="display max-w-[14ch] text-[clamp(2.6rem,8.4vw,8.25rem)] leading-[0.94] text-foreground"
       >
         {title}
       </h2>
-      <p
-        data-lines
-        class="max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg"
-      >
+      <p class="max-w-2xl text-lg leading-relaxed text-foreground md:text-xl">
         {t("close.text")}
       </p>
 
@@ -78,7 +54,7 @@ const message = Astro.props.message ?? t("wa.default")
             variant: "outline",
             size: "cta",
             className:
-              "w-full border-border bg-transparent font-medium hover:bg-secondary sm:w-auto",
+              "w-full border-white bg-transparent font-medium text-white hover:bg-secondary hover:text-white sm:w-auto",
           })}
         >
           <Phone className="size-4 text-muted-foreground" aria-hidden />
@@ -90,7 +66,7 @@ const message = Astro.props.message ?? t("wa.default")
             variant: "ghost",
             size: "cta",
             className:
-              "w-full font-medium text-muted-foreground hover:text-foreground sm:w-auto",
+              "w-full font-medium text-white hover:bg-secondary hover:text-white sm:w-auto",
           })}
         >
           <Mail className="size-4" aria-hidden />
@@ -99,7 +75,7 @@ const message = Astro.props.message ?? t("wa.default")
       </div>
     </div>
 
-    <dl class="mt-14 grid gap-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-3">
+    <dl class="mt-16 grid gap-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-3">
       <div class="flex flex-col gap-2">
         <dt class="readout text-muted-foreground">{t("close.workshop")}</dt>
         <dd class="text-sm leading-relaxed text-foreground md:text-base">
@@ -107,7 +83,7 @@ const message = Astro.props.message ?? t("wa.default")
             href={business.mapsUrl}
             target="_blank"
             rel="noopener"
-            class="group inline-flex gap-2.5 transition-colors hover:text-laser-ink"
+            class="group inline-flex gap-2.5 transition-colors hover:underline"
           >
             <MapPin
               className="mt-1 size-4 shrink-0 text-laser-ink"
@@ -138,13 +114,13 @@ const message = Astro.props.message ?? t("wa.default")
         <dd class="flex flex-col gap-1 text-sm text-foreground md:text-base">
           <a
             href={telHref}
-            class="inline-flex min-h-11 w-fit items-center transition-colors hover:text-laser-ink"
+            class="inline-flex min-h-11 w-fit items-center transition-colors hover:underline"
           >
             {business.phoneDisplay}
           </a>
           <a
             href={`tel:${business.landline}`}
-            class="inline-flex min-h-11 w-fit items-center text-muted-foreground transition-colors hover:text-foreground"
+            class="inline-flex min-h-11 w-fit items-center text-muted-foreground transition-colors hover:underline"
           >
             {business.landlineDisplay}
           </a>

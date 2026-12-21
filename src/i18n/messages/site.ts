@@ -130,7 +130,7 @@ export const site = {
     "footer.legal.cookieSettings": "Cookie settings",
     "cookies.title": "Cookies",
     "cookies.text":
-      "With your permission we use Google Analytics cookies to count visits and see which pages help. No advertising.",
+      "Google Analytics cookies, only if you accept, to count visits. No advertising.",
     "cookies.more": "Cookie policy",
     "cookies.accept": "Accept",
     "cookies.decline": "Decline",
@@ -516,7 +516,7 @@ export const site = {
     "footer.legal.cookieSettings": "Configurar cookies",
     "cookies.title": "Cookies",
     "cookies.text":
-      "Si nos das permiso, usamos cookies de Google Analytics para contar las visitas y saber qué páginas sirven. Nada de publicidad.",
+      "Cookies de Google Analytics, solo si aceptas, para contar visitas. Nada de publicidad.",
     "cookies.more": "Política de cookies",
     "cookies.accept": "Aceptar",
     "cookies.decline": "Rechazar",
