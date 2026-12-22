@@ -305,6 +305,10 @@ const isCurrent = (target: string) => {
 </style>
 
 <script>
+  // Where a link of the services menu was last clicked. It outlives the page
+  // swap: the new header appears under a still mouse, which fires mouseenter
+  let clickedAt: { x: number; y: number } | undefined
+
   const setupHeader = () => {
     const cleanups: (() => void)[] = []
 
@@ -383,8 +387,18 @@ const isCurrent = (target: string) => {
         openedByHover = false
         setOpen(!currentlyOpen)
       }
-      const onMouseEnter = () => {
+      const onLinkClick = (e: MouseEvent) => {
+        if (!(e.target as Element).closest("a")) return
+        clickedAt = { x: e.clientX, y: e.clientY }
+        setOpen(false)
+      }
+      const onMouseEnter = (e: MouseEvent) => {
         window.clearTimeout(closeTimer)
+        if (
+          clickedAt &&
+          Math.hypot(e.clientX - clickedAt.x, e.clientY - clickedAt.y) < 12
+        )
+          return
         if (panel.hidden) {
           openedByHover = true
           setOpen(true)
@@ -410,6 +424,7 @@ const isCurrent = (target: string) => {
       }
 
       trigger.addEventListener("click", onTriggerClick)
+      wrap.addEventListener("click", onLinkClick)
       wrap.addEventListener("mouseenter", onMouseEnter)
       wrap.addEventListener("mouseleave", onMouseLeave)
       wrap.addEventListener("focusout", onFocusOut)
@@ -418,6 +433,7 @@ const isCurrent = (target: string) => {
       cleanups.push(() => {
         window.clearTimeout(closeTimer)
         trigger.removeEventListener("click", onTriggerClick)
+        wrap.removeEventListener("click", onLinkClick)
         wrap.removeEventListener("mouseenter", onMouseEnter)
         wrap.removeEventListener("mouseleave", onMouseLeave)
         wrap.removeEventListener("focusout", onFocusOut)
