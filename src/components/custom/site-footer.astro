@@ -16,7 +16,7 @@ const year = new Date().getFullYear()
 ---
 
 <footer data-ground="night" class="night">
-  <!-- lg:pr-24 keeps the address clear of the floating WhatsApp button -->
+  <!-- pr-24 keeps the address and the legal links clear of the floating WhatsApp button -->
   <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-12 lg:pr-24">
     <div class="flex flex-col gap-4 lg:col-span-4">
       <a href={href("/")} aria-label={t("nav.home")} class="w-fit">
@@ -110,7 +110,7 @@ const year = new Date().getFullYear()
   </div>
 
   <div class="border-t border-border">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 pt-8 pb-28 text-xs text-muted-foreground md:px-8 md:pb-10 lg:pr-24">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 pt-8 pb-28 text-xs text-muted-foreground md:pr-24 md:pb-10 md:pl-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div class="flex max-w-3xl flex-col gap-1.5 leading-relaxed">
           <p>{t("footer.grant.dana")}</p>
@@ -175,7 +175,7 @@ const year = new Date().getFullYear()
             href="https://www.kaizencode.es/desarrollo-software-valencia/"
             class="text-foreground underline underline-offset-4 transition-colors hover:text-laser-ink"
           >
-            {t("footer.creditLink")}
+            Kaizencode
           </a>
         </p>
       </div>
