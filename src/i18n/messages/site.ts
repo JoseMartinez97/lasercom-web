@@ -139,6 +139,7 @@ export const site = {
     "footer.grant.ivace":
       "This investment project has been co-financed by IVACE under the ARA EMPRESES 2025 Plan.",
     "footer.credit": "Website by",
+    "footer.creditLink": "Kaizencode, web design in Valencia",
 
     "work.title": "Laser cutting and engraving work | Lasercom Valencia",
     "work.description":
@@ -525,6 +526,7 @@ export const site = {
     "footer.grant.ivace":
       "Este proyecto de inversión ha sido cofinanciado por el IVACE en el marco del Plan ARA EMPRESES 2025.",
     "footer.credit": "Web hecha por",
+    "footer.creditLink": "Kaizencode, diseño web en Valencia",
 
     "work.title": "Trabajos de corte y grabado láser | Lasercom Valencia",
     "work.description":
